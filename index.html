@@ -99,7 +99,7 @@ body{display:block}
 <button data-n="0" aria-pressed="true">Dia</button>
 <button data-n="1">Noite</button>
 </div>
-<p class="note">Modelo ilustrativo feito a partir das pranchas de 03/11/2026 (implantação RV01, placas e grades, Pista Centauro), com as mudanças pedidas em 11/12: sem postes de iluminação; banheiros fora da areia, na calçada; sem contêineres de posto médico, produção e depósito; tenda T011 com produção, apoio da equipe e depósito; grade de publicidade com 3 placas em cada fundo e 4 em cada lateral de quadra; ramal da Pista Centauro no corredor entre as quadras. A posição dos banheiros e da T011 ainda está a confirmar. O botão Prancha RV01 mostra as grades da versão anterior. Alturas que a prancha não cota foram estimadas e aparecem assim no detalhe de cada elemento.</p>
+<p class="note">Modelo ilustrativo feito a partir das pranchas de 03/11/2026 (implantação RV01, placas e grades, Pista Centauro), com as mudanças pedidas em 11/12: sem postes de iluminação; banheiros fora da areia, na calçada; sem contêineres de posto médico, produção e depósito; tenda T011 com produção, apoio da equipe e depósito; grade de publicidade com 3 placas em cada fundo e 4 em cada lateral de quadra; ramal da Pista Centauro no corredor entre as quadras. Em 12/12: T011 ao lado da T010, sem a parede alta da antiga área de serviço, e os dois corredores de 5 m entre os blocos de quadras abertos para a praia. A posição dos banheiros na calçada ainda está a confirmar. O botão Prancha RV01 mostra as grades da versão anterior. Alturas que a prancha não cota foram estimadas e aparecem assim no detalhe de cada elemento.</p>
 </aside>
 </div>
 
@@ -160,9 +160,9 @@ const r=new THREE.Mesh(new THREE.ConeGeometry(w/Math.SQRT2,rh,4,1),fab);r.rotati
 t.position.set(X(x0+w/2),0,Z(z0+w/2));g.add(tag(t,info));}
 const TN=i=>i<10?'T0'+i:'T010';
 for(let i=1;i<=10;i++)tent(G.tendas,7+8*(i-1),0,8,{n:'Tenda '+TN(i),d:'8 × 8 m',a:'Pé-direito de 3 m e cobertura piramidal estimados'});
-/* T011 (pedido de 11/12): substitui os contêineres de produção e depósito; posição a confirmar */
-const iT11={n:'Tenda T011',d:'8 × 8 m (64 m²): sala de produção, apoio da equipe e depósito',a:'Pedido do Dudu em 11/12; posição na área de serviço a confirmar'};
-tent(G.tendas,92,21,8,iT11);
+/* T011 (pedido de 11/12): substitui os contêineres de produção e depósito; ao lado da T010, a pedido do Dudu em 12/12 */
+const iT11={n:'Tenda T011',d:'8 × 8 m (64 m²): sala de produção, apoio da equipe e depósito',a:'Ao lado da T010, a pedido do Dudu em 12/12; encaixe final com a arquiteta'};
+tent(G.tendas,87,0,8,iT11);
 
 /* quadras */
 const blue=M('#2f6fb5'),white=M('#ffffff'),steel=M('#cfd4d9',{metalness:.5,roughness:.4}),netM=M('#1d2a33',{transparent:true,opacity:.5,side:THREE.DoubleSide});
@@ -194,12 +194,12 @@ const PL=(g,l,inf)=>l.forEach(s=>wall(g,...s,2,.08,placa,inf||iP)),GR=(g,l)=>l.f
 const iPW={n:'Placa de fechamento dos banheiros',d:'Altura 2 m',a:'Conforme a prancha de placas e grades'};
 const iPS={n:'Placa da área de serviço',d:'Altura 2 m, com duas passagens de 2 m',a:'Conforme a prancha de placas e grades'};
 const iAB={n:'Grade de publicidade',d:'Altura 1 m, contornando o bloco de quadras',a:'Conforme a prancha de placas e grades'};
-PL(cercaPG,[[0,0,48.7,0],[54,0,100,0],[100,0,100,50],[91.8,50,100,50]]);
+PL(cercaPG,[[0,0,48.7,0],[54,0,100,0],[100,0,100,50]]);
 /* banheiros fora da areia, na calçada (11/12); corredor fechado com placa a partir da passagem da arena; posição a confirmar */
 PL(cercaPG,[[48.7,0,48.7,-10.6],[54,0,54,-10.6],[48.7,-10.6,54,-10.6]],iPW);
-/* área de serviço alargada para 8,2 m para caber a T011 */
-PL(cercaPG,[[91.8,0,91.8,8],[91.8,10,91.8,24],[91.8,26,91.8,50]],iPS);
-GR(cercaPG,[[0,0,0,27.45],[0,30.45,0,50],[0,50,91.8,50],[54.8,6.2,54.8,8.2],[54.8,8.2,60.9,8.2],[61.9,8.2,86.9,8.2],[86.9,0,86.9,8.2]]);
+/* 12/12: sem a segunda parede alta nos fundos (a área de serviço deixou de existir); fica só a placa externa delimitando o evento */
+/* 12/12: os dois corredores de 5 m entre os blocos de quadras ficam abertos para a praia */
+GR(cercaPG,[[0,0,0,27.45],[0,30.45,0,50],[0,50,30.9,50],[35.8,50,59.8,50],[65,50,100,50],[54.8,6.2,54.8,8.2],[54.8,8.2,60.9,8.2],[61.9,8.2,86.9,8.2],[86.9,0,86.9,8.2]]);
 /* publicidade por quadra (11/12): 3 placas em cada fundo e 4 em cada lateral */
 const iPub={n:'Placa de publicidade',d:'Grade de 1 m com capa: 3 em cada fundo e 4 em cada lateral de quadra',a:'Contagem pedida em 11/12; posição de cada placa ilustrativa'};
 const panel=(x1,z1,x2,z2)=>wall(cercaPG,x1,z1,x2,z2,1,.05,pub,iPub);
@@ -253,11 +253,11 @@ plane(V2,44,-12.5,16,12.4,M('#bdb7ab'),.012,{n:'Calçada',d:'Trecho ilustrativo 
 /* posto médico, produção e depósito em contêiner saíram do projeto em 11/12 */
 tent(V2,94.4,13.2,5,{n:'Tenda 5 × 5 m',d:'5 × 5 m',a:'Uso não indicado na legenda da prancha'});
 /* divisão interna da T011 */
-const zona=(z0,d,c,inf)=>plane(V2,92.1,z0,7.8,d,M(c),.03,inf);
-zona(21.1,2.4,'#d9c9f7',{n:'T011: sala de produção',d:'Cerca de 8 × 2,5 m',a:'Fechada com placa de fechamento; divisão ilustrativa'});
-zona(23.5,3.5,'#c3e6f3',{n:'T011: apoio da equipe',d:'Cerca de 8 × 3,5 m',a:'Refeição e hidratação na sombra: micro-ondas e tina com gelo e água'});
-zona(27,1.9,'#d3f0b0',{n:'T011: depósito',d:'Cerca de 8 × 2 m',a:'Por exemplo, material de expositor de um dia para o outro'});
-PL(V2,[[93.4,23.5,100,23.5],[93.4,27,100,27]],{n:'Placa de fechamento da T011',d:'Altura 2 m',a:'Divisão interna ilustrativa'});
+const zona=(x0,w,c,inf)=>plane(V2,x0,.1,w,7.8,M(c),.03,inf);
+zona(87.1,2.5,'#d9c9f7',{n:'T011: sala de produção',d:'Cerca de 2,5 × 8 m',a:'Fechada com placa de fechamento; divisão ilustrativa'});
+zona(89.6,3.5,'#c3e6f3',{n:'T011: apoio da equipe',d:'Cerca de 3,5 × 8 m',a:'Refeição e hidratação na sombra: micro-ondas e tina com gelo e água'});
+zona(93.1,1.8,'#d3f0b0',{n:'T011: depósito',d:'Cerca de 2 × 8 m',a:'Por exemplo, material de expositor de um dia para o outro'});
+PL(V2,[[89.6,0,89.6,6.6],[93.1,0,93.1,6.6]],{n:'Placa de fechamento da T011',d:'Altura 2 m',a:'Divisão interna ilustrativa'});
 
 /* rótulos */
 const LB=[];
@@ -274,7 +274,9 @@ label('Stand Centauro',13.5,3.4,1.5,'','comercial');
 label('Back drop',-1.5,3.8,16.3,'','comercial');
 label("Caixas d'água",4.3,3.8,.7,'','servicos');
 label('W.C. na calçada',51,3.4,-5.6,'','servicos');
-label('T011: produção, apoio e depósito',96,6.6,25,'','tendas');
+label('T011',91,6.2,6.5,'','tendas');
+label('Corredor aberto para a praia',33.35,1.4,51.5);
+label('Corredor aberto para a praia',62.4,1.4,51.5);
 label('100 m',50,.2,53,'m');
 label('50 m',103.5,.2,45,'m');
 
