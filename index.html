@@ -68,7 +68,7 @@ body{display:block}
 
 <header>
 <h1>Arena Verão Orla em 3D</h1>
-<p>Implantação em escala real: 100 × 50 m, 10 tendas, 8 quadras e palco central</p>
+<p>Implantação em escala real: 100 × 50 m, 11 tendas, 8 quadras e palco central</p>
 <a class="vid" href="sobrevoo.mp4">Assistir ao sobrevoo</a>
 <p class="cred">Projeção desenvolvida pela Prompsys</p>
 </header>
@@ -102,7 +102,7 @@ body{display:block}
 <button data-n="0" aria-pressed="true">Dia</button>
 <button data-n="1">Noite</button>
 </div>
-<p class="note">Modelo ilustrativo feito a partir das pranchas de 03/11/2026: implantação RV01, placas e grades, e Pista Centauro. As grades seguem a prancha de placas e grades; o botão Prancha RV01 mostra a versão anterior. Posições e medidas em planta seguem as pranchas; alturas que a prancha não cota foram estimadas e aparecem assim no detalhe de cada elemento.</p>
+<p class="note">Modelo ilustrativo feito a partir das pranchas de 03/11/2026 (implantação RV01, placas e grades, Pista Centauro), com as mudanças pedidas em 11/12: sem postes de iluminação; banheiros fora da areia, na calçada; sem contêineres de posto médico, produção e depósito; tenda T011 com produção, apoio da equipe e depósito; grade de publicidade com 3 placas em cada fundo e 4 em cada lateral de quadra; ramal da Pista Centauro no corredor entre as quadras. A posição dos banheiros e da T011 ainda está a confirmar. O botão Prancha RV01 mostra as grades da versão anterior. Alturas que a prancha não cota foram estimadas e aparecem assim no detalhe de cada elemento.</p>
 </aside>
 </div>
 
@@ -139,7 +139,6 @@ const LAYERS=[
 ['comercial','Stands, bares e marca','#d9b97a'],
 ['servicos','Serviços e apoio','#7c3aed'],
 ['cerca','Fechamentos e grades','#1f8fd6'],
-['luz','Postes de iluminação','#ff9b2f'],
 ['circ','Pista Centauro','#e8562a'],
 ['rot','Rótulos','#0b3a53']];
 const G={};LAYERS.forEach(([k])=>{G[k]=new THREE.Group();S.add(G[k]);});
@@ -164,6 +163,9 @@ const r=new THREE.Mesh(new THREE.ConeGeometry(w/Math.SQRT2,rh,4,1),fab);r.rotati
 t.position.set(X(x0+w/2),0,Z(z0+w/2));g.add(tag(t,info));}
 const TN=i=>i<10?'T0'+i:'T010';
 for(let i=1;i<=10;i++)tent(G.tendas,7+8*(i-1),0,8,{n:'Tenda '+TN(i),d:'8 × 8 m',a:'Pé-direito de 3 m e cobertura piramidal estimados'});
+/* T011 (pedido de 11/12): substitui os contêineres de produção e depósito; posição a confirmar */
+const iT11={n:'Tenda T011',d:'8 × 8 m (64 m²): sala de produção, apoio da equipe e depósito',a:'Pedido do Dudu em 11/12; posição na área de serviço a confirmar'};
+tent(G.tendas,92,21,8,iT11);
 
 /* quadras */
 const blue=M('#2f6fb5'),white=M('#ffffff'),steel=M('#cfd4d9',{metalness:.5,roughness:.4}),netM=M('#1d2a33',{transparent:true,opacity:.5,side:THREE.DoubleSide});
@@ -185,7 +187,7 @@ function pole(mx,mz){const g=G.luz,inf={n:'Poste de iluminação',d:'Altura 7 m,
 const p=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,7,8),poleM);p.position.set(X(mx),3.5,Z(mz));g.add(tag(p,inf));
 box(g,mx-1.5,mz-.05,3,.1,.1,0,inf,6.95,poleM);
 [-1.3,1.3].forEach(o=>{const mat=new THREE.MeshStandardMaterial({color:'#e8e8e8',emissive:'#fff1c1',emissiveIntensity:0});const l=new THREE.Mesh(new THREE.BoxGeometry(.5,.2,.4),mat);l.position.set(X(mx+o),6.8,Z(mz));g.add(tag(l,inf));lamps.push(mat);});}
-[[[14.4,22.7],[9.2,21.6,35.8,48.8]],[[43.5,51.6],[9.3,23.4,34.2,48.6]],[[72.4,80.5],[9.2,21.6,35.8,48.8]]].forEach(([xs,zs])=>zs.forEach(z=>{xs.forEach(x=>pole(x,z));const L=new THREE.PointLight(0xffe7b0,0,28,1.5);L.position.set(X((xs[0]+xs[1])/2),6.4,Z(z));G.luz.add(L);plights.push(L);}));
+/* postes de iluminação retirados em 11/12 ("torres de iluminação não teremos"); a função pole fica para o caso de voltarem */
 
 /* fechamentos: versão da prancha de placas e grades (padrão) e versão da RV01 */
 const placa=M('#1f8fd6'),grade=M('#f28a1e',{transparent:true,opacity:.8}),pub=M('#e0322a');
@@ -195,13 +197,19 @@ const PL=(g,l,inf)=>l.forEach(s=>wall(g,...s,2,.08,placa,inf||iP)),GR=(g,l)=>l.f
 const iPW={n:'Placa de fechamento dos banheiros',d:'Altura 2 m',a:'Conforme a prancha de placas e grades'};
 const iPS={n:'Placa da área de serviço',d:'Altura 2 m, com duas passagens de 2 m',a:'Conforme a prancha de placas e grades'};
 const iAB={n:'Grade de publicidade',d:'Altura 1 m, contornando o bloco de quadras',a:'Conforme a prancha de placas e grades'};
-PL(cercaPG,[[0,0,48.7,0],[54,0,100,0],[100,0,100,50],[93.8,50,100,50]]);
-PL(cercaPG,[[48.7,0,48.7,-2.1],[48.7,-2.1,54,-2.1],[54,-2.1,54,0],[48.7,0,48.7,6.2],[48.7,6.2,53.7,6.2]],iPW);
-PL(cercaPG,[[93.8,0,93.8,8],[93.8,10,93.8,22],[93.8,24,93.8,50]],iPS);
-GR(cercaPG,[[0,0,0,27.45],[0,30.45,0,50],[0,50,93.8,50],[54.8,6.2,54.8,8.2],[54.8,8.2,60.9,8.2],[61.9,8.2,86.9,8.2],[86.9,0,86.9,8.2]]);
-[[7.1,8.2,30.9,8.2],[30.9,16,30.9,49.6],[7.1,8.2,7.1,49.6],[7.1,49.6,30.9,49.6],
-[35.8,9.5,59.8,9.5],[35.8,9.5,35.8,49.6],[59.8,9.5,59.8,49.6],[35.8,49.6,59.8,49.6],
-[65,8.2,88.9,8.2],[65,8.2,65,49.6],[88.9,8.2,88.9,49.6],[65,49.6,88.9,49.6]].forEach(s=>wall(cercaPG,...s,1,.05,pub,iAB,true));
+PL(cercaPG,[[0,0,48.7,0],[54,0,100,0],[100,0,100,50],[91.8,50,100,50]]);
+/* banheiros fora da areia, na calçada (11/12); corredor fechado com placa a partir da passagem da arena; posição a confirmar */
+PL(cercaPG,[[48.7,0,48.7,-10.6],[54,0,54,-10.6],[48.7,-10.6,54,-10.6]],iPW);
+/* área de serviço alargada para 8,2 m para caber a T011 */
+PL(cercaPG,[[91.8,0,91.8,8],[91.8,10,91.8,24],[91.8,26,91.8,50]],iPS);
+GR(cercaPG,[[0,0,0,27.45],[0,30.45,0,50],[0,50,91.8,50],[54.8,6.2,54.8,8.2],[54.8,8.2,60.9,8.2],[61.9,8.2,86.9,8.2],[86.9,0,86.9,8.2]]);
+/* publicidade por quadra (11/12): 3 placas em cada fundo e 4 em cada lateral */
+const iPub={n:'Placa de publicidade',d:'Grade de 1 m com capa: 3 em cada fundo e 4 em cada lateral de quadra',a:'Contagem pedida em 11/12; posição de cada placa ilustrativa'};
+const panel=(x1,z1,x2,z2)=>wall(cercaPG,x1,z1,x2,z2,1,.05,pub,iPub);
+[[7.1,30.9,10,[11,25,39]],[35.8,59.8,39.8,[12.7,37.4]],[65,88.9,68.8,[11,25,39]]].forEach(([b0,b1,cx,zs])=>zs.forEach(z0=>{
+const zc=z0+4,xc=cx+8;
+[-1,0,1].forEach(k=>{const a=zc+k*3-1.1;panel(b0,a,b0,a+2.2);panel(b1,a,b1,a+2.2);});
+[-1.5,-.5,.5,1.5].forEach(k=>{const a=xc+k*3-1.1;panel(a,z0-1.5,a+2.2,z0-1.5);panel(a,z0+9.5,a+2.2,z0+9.5);});}));
 PL(cercaRV,[[0,0,100,0],[100,0,100,50],[93.8,0,93.8,50],[93.8,50,100,50]]);
 GR(cercaRV,[[0,0,0,27.6],[0,30.6,0,50],[0,50,93.8,50],[54.8,0,54.8,8],[54.8,8,61,8],[64,8,87,8],[87,0,87,8]]);
 [[4.1,30.2,[9.2,21.8,36.2,49.3]],[35.8,59.8,[9.4,23.4,34.2,48.4]],[64.8,88.8,[9.2,21.8,36.2,49.3]]].forEach(([a,b,zs])=>zs.forEach(z=>wall(cercaRV,a,z,b,z,1,.05,pub,iA,true)));
@@ -214,7 +222,7 @@ const pMat=new THREE.MeshStandardMaterial({map:pTex,roughness:.8,side:THREE.Doub
 function rounded(pts,r){const out=[pts[0]];for(let i=1;i<pts.length-1;i++){const a=pts[i-1],b=pts[i],c=pts[i+1],d1=Math.hypot(b[0]-a[0],b[1]-a[1]),d2=Math.hypot(c[0]-b[0],c[1]-b[1]),rr=Math.min(r,d1/2,d2/2);
 const p=[b[0]+(a[0]-b[0])*rr/d1,b[1]+(a[1]-b[1])*rr/d1],q=[b[0]+(c[0]-b[0])*rr/d2,b[1]+(c[1]-b[1])*rr/d2];
 for(let k=0;k<=12;k++){const t=k/12,u=1-t;out.push([u*u*p[0]+2*u*t*b[0]+t*t*q[0],u*u*p[1]+2*u*t*b[1]+t*t*q[1]]);}}out.push(pts[pts.length-1]);return out;}
-const iPC={n:'Pista Centauro',d:'Faixa de 1,20 m que liga a entrada à área VIP, com ramal de 5 m',a:'Traçado da prancha PISTA CENTAURO encaixado na implantação; posição exata a confirmar'};
+const iPC={n:'Pista Centauro',d:'Faixa de 1,20 m que liga a entrada à área VIP, com ramal no corredor do público entre os fundos das quadras',a:'Ramal levado para o corredor a pedido do Dudu em 11/12; traçado exato a confirmar'};
 function ribbon(pts,r,y){const s=rounded(pts,r),pos=[],uv=[],idx=[];let L=0;
 s.forEach((p,i)=>{const a=s[Math.max(0,i-1)],b=s[Math.min(s.length-1,i+1)];let dx=b[0]-a[0],dz=b[1]-a[1];const n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;
 if(i)L+=Math.hypot(p[0]-s[i-1][0],p[1]-s[i-1][1]);
@@ -223,7 +231,7 @@ if(i){const k=2*i;idx.push(k-2,k,k-1,k-1,k,k+1);}});
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
 const m=new THREE.Mesh(g,pMat);m.receiveShadow=true;m.userData.info=iPC;G.circ.add(m);}
 ribbon([[0,29],[3.1,29],[3.1,6.4],[39,6.4],[42.6,8.8],[62.2,8.8],[62.2,13.7]],2.2,.03);
-ribbon([[25,6.4],[30.9,6.4],[30.9,15.3]],3.1,.034);
+ribbon([[33.35,6.4],[33.35,16]],3.1,.034);
 
 /* stands, bares e marca */
 const C=G.comercial;
@@ -242,13 +250,17 @@ box(C,-.9,27.1,.5,4,.8,'#ff4b1f',iPo,3.6);
 /* serviços e apoio */
 const V2=G.servicos;
 [2.6,3.7,4.8,5.9].forEach(x=>box(V2,x,.2,.9,.9,3,'#1747d1',{n:"Caixa d'água para chuveiros",d:'1 × 1 × 3 m'}));
-[48.9,51.4].forEach(x=>box(V2,x,0,2.44,6,2.6,'#6fb45a',{n:'W.C. contêiner',d:'2,44 × 6 m',a:'Altura padrão de contêiner'}));
-[49.4,50.8,52.2].forEach(x=>box(V2,x,-1.4,1.2,1.2,1.1,'#7a1838',{n:'Bombona de dejetos dos banheiros',d:'1,2 × 1,2 m',a:'Altura estimada'}));
-const iM={n:'Posto médico',d:'2,44 × 6 m',a:'Altura padrão de contêiner'};
-box(V2,96,4.8,2.44,6,2.6,'#f4f4f4',iM);box(V2,96.97,7.1,.5,1.4,.03,'#e02424',iM,2.6);box(V2,96.52,7.55,1.4,.5,.03,'#e02424',iM,2.6);
+plane(V2,44,-12.5,16,12.4,M('#bdb7ab'),.012,{n:'Calçada',d:'Trecho ilustrativo onde ficam os banheiros',a:'Posição a confirmar'});
+[48.9,51.4].forEach(x=>box(V2,x,-8.6,2.44,6,2.6,'#6fb45a',{n:'W.C. contêiner na calçada',d:'2,44 × 6 m',a:'Saiu da areia em 11/12; posição na calçada a confirmar'}));
+[49.4,50.8,52.2].forEach(x=>box(V2,x,-10.2,1.2,1.2,1.1,'#7a1838',{n:'Bombona de dejetos dos banheiros',d:'1,2 × 1,2 m',a:'Altura estimada'}));
+/* posto médico, produção e depósito em contêiner saíram do projeto em 11/12 */
 tent(V2,94.4,13.2,5,{n:'Tenda 5 × 5 m',d:'5 × 5 m',a:'Uso não indicado na legenda da prancha'});
-box(V2,96,22.6,2.44,6,2.6,'#7c3aed',{n:'Produção',d:'2,44 × 6 m',a:'Altura padrão de contêiner'});
-box(V2,96,32.6,2.44,6,2.6,'#8be04e',{n:'Depósito',d:'2,44 × 6 m',a:'Altura padrão de contêiner'});
+/* divisão interna da T011 */
+const zona=(z0,d,c,inf)=>plane(V2,92.1,z0,7.8,d,M(c),.03,inf);
+zona(21.1,2.4,'#d9c9f7',{n:'T011: sala de produção',d:'Cerca de 8 × 2,5 m',a:'Fechada com placa de fechamento; divisão ilustrativa'});
+zona(23.5,3.5,'#c3e6f3',{n:'T011: apoio da equipe',d:'Cerca de 8 × 3,5 m',a:'Refeição e hidratação na sombra: micro-ondas e tina com gelo e água'});
+zona(27,1.9,'#d3f0b0',{n:'T011: depósito',d:'Cerca de 8 × 2 m',a:'Por exemplo, material de expositor de um dia para o outro'});
+PL(V2,[[93.4,23.5,100,23.5],[93.4,27,100,27]],{n:'Placa de fechamento da T011',d:'Altura 2 m',a:'Divisão interna ilustrativa'});
 
 /* rótulos */
 const LB=[];
@@ -264,10 +276,8 @@ label('Palco',47.8,2.6,29,'','palco');
 label('Stand Centauro',13.5,3.4,1.5,'','comercial');
 label('Back drop',-1.5,3.8,16.3,'','comercial');
 label("Caixas d'água",4.3,3.8,.7,'','servicos');
-label('W.C.',51,3.4,3,'','servicos');
-label('Posto médico',97.2,3.4,7.8,'','servicos');
-label('Produção',97.2,3.4,25.6,'','servicos');
-label('Depósito',97.2,3.4,35.6,'','servicos');
+label('W.C. na calçada',51,3.4,-5.6,'','servicos');
+label('T011: produção, apoio e depósito',96,6.6,25,'','tendas');
 label('100 m',50,.2,53,'m');
 label('50 m',103.5,.2,45,'m');
 
