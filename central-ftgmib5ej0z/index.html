@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Arena Centauro: central de produção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1416);--ink:light-dark(#0d1a1c,#e9f7f8);--soft:light-dark(#5b6b6d,#9fb6b8);--line:light-dark(#dbe7e8,#1f3236);--card:light-dark(#f4fbfb,#11201f);--cy:#00d9df;--cyd:light-dark(#00a9ae,#00d9df);--mg:#a3168e;--mgs:light-dark(#fbe7f6,#3a0f33);--ok:light-dark(#0b7a54,#3ad39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--cy);color:#082224;padding:22px 16px 0}
+.w{max-width:1240px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.02em}
+.brand p{margin:4px 0 0;font-weight:500}
+.by{font-weight:800;color:var(--mg)}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{flex:none;padding:12px 16px;border-radius:12px 12px 0 0;text-decoration:none;color:#082224;font-weight:600;min-height:44px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+@media(max-width:600px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding-bottom:14px}nav a{padding:10px 4px;border-radius:10px;text-align:center;background:rgba(255,255,255,.35);font-size:15px;min-height:44px;display:flex;align-items:center;justify-content:center}nav a:last-child:nth-child(3n+1){grid-column:1/-1}}
+main{padding:24px 16px 64px}
+section[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.count{background:var(--mg);color:#fff;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:220px}
+.count .n{font-size:clamp(64px,12vw,112px);font-weight:800;line-height:.9}
+.count small{font-size:16px;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:16px;padding:16px}
+.kpi b{display:block;font-size:clamp(22px,3.2vw,30px);font-weight:800}
+.kpi span{color:var(--soft);font-size:14px}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin:36px 0 14px}
+.tl{display:grid;gap:8px}
+.tl .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.tl .bar{position:relative;height:26px;background:var(--card);border-radius:8px}
+.tl .seg{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--cyd)}
+.tl .seg.m{background:var(--mg)}
+.tl .hoje{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+@media(max-width:600px){.tl .r{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.tools input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.it{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.it:hover,.it:focus-visible{border-color:var(--cyd)}
+.it .cat{font-size:13px;color:var(--soft)}
+.it h3{font-size:18px;font-weight:700}
+.it .v{font-size:24px;font-weight:800}
+.it .u{font-size:13px;color:var(--soft)}
+.peso{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.peso i{display:block;height:100%;background:var(--cyd)}
+.st{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line)}
+.st.em{background:var(--mgs);color:var(--mg)}.st.fe{background:var(--ok);color:#fff}
+.neg{font-size:14px;font-weight:600;color:var(--ok)}
+dialog{border:0;border-radius:20px;padding:0;width:min(640px,calc(100% - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.dh{background:var(--cy);color:#082224;padding:18px 20px}
+.dh h3{font-size:24px;font-weight:800}
+.db{padding:18px 20px;display:grid;gap:14px;max-height:70vh;overflow:auto}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.refs div{background:var(--card);border-radius:12px;padding:10px}.refs b{display:block;font-size:18px}.refs span{font-size:13px;color:var(--soft)}
+@media(max-width:520px){.refs{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;font-weight:400}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}}
+.df{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:2px solid var(--line);flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--mg);color:#fff;font-weight:700;cursor:pointer}
+.btn.l{background:var(--line);color:var(--ink)}
+.muted{color:var(--soft);font-size:14px}
+.tema{margin-top:8px}.tema+.tema{margin-top:40px}.tema h3{font-size:22px;font-weight:800}.tema>p{margin:6px 0 14px;max-width:75ch}
+.ids{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.idc{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.idc.rec{border-color:var(--mg)}.idc.esc{border-color:var(--ok)}.idc.des{opacity:.55}
+.idc h4{margin:0;font-size:20px;font-weight:800}
+.idc .ideia{font-weight:600;margin:0}
+.idc ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.idc .risco{font-size:14px;margin:0}.idc .risco b{color:var(--mg)}
+.idc .mot{font-size:14px;margin:0;background:var(--mgs);border-radius:10px;padding:8px 10px}
+.idc .sel{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.idc .sel .st{margin-right:auto}
+.idc .sel button{min-height:40px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.idc .pl3{all:unset;cursor:pointer;display:block;border-radius:12px;overflow:hidden;background:var(--bg)}.idc .pl3 img{display:block;width:100%;height:auto}
+.ph{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.ph p{margin:0;max-width:70ch}
+.mq{position:relative;height:min(78vh,760px);min-height:460px;border-radius:20px;overflow:hidden;background:#0b3a53;display:grid;place-items:center}
+.mq iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mq:fullscreen{border-radius:0;height:100%}
+@media(max-width:760px){.mq{height:auto;min-height:0;display:block}.mq iframe{position:static;height:1100px}#tela{display:none}}
+.pform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;background:var(--card);padding:14px;border-radius:16px}
+@media(max-width:760px){.pform{grid-template-columns:minmax(0,1fr)}}
+.pl{display:grid;gap:8px;margin-top:14px}
+.p{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
+.p input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--mg)}
+.p .t{font-weight:600}.p .m{font-size:13px;color:var(--soft)}
+.p.late .m b{color:var(--mg)}
+.p.done .t{text-decoration:line-through;opacity:.6}
+.dv{background:var(--card);border-radius:14px;padding:12px 16px;display:grid;gap:6px;border-left:4px solid var(--cyd)}
+.dv.ok{border-left-color:var(--ok)}.dv .t{font-weight:700}.dv .m{font-size:14px;color:var(--soft);margin:0}.dv .m b{color:var(--ink);font-weight:600}
+.dv .r{font-size:14px;margin:0;background:var(--bg);border-radius:10px;padding:8px 10px}
+.dv .st{justify-self:start}.dv input{width:100%;box-sizing:border-box}
+.x{all:unset;cursor:pointer;color:var(--soft);font-size:14px;padding:10px}
+.nform{display:grid;gap:8px;background:var(--card);padding:14px;border-radius:16px}
+.nl{display:grid;gap:10px;margin-top:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:12px}
+.pl2{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent}
+.pl2:hover,.pl2:focus-visible{border-color:var(--cyd)}
+.pl2 img{width:100%;aspect-ratio:1510/980;object-fit:cover;object-position:left top;background:#fff;display:block}
+.pl2 div{padding:12px 14px}.pl2 b{display:block;font-size:16px}.pl2 span{font-size:13px;color:var(--soft)}
+.docs{display:grid;gap:8px;margin-top:12px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 16px}
+.doc a{font-weight:700;color:var(--ink);text-decoration:none;font-size:16px}.doc a:hover{text-decoration:underline}
+.doc .m{grid-column:1/-1;font-size:13px;color:var(--soft)}.doc .k{font-size:12px;font-weight:700;color:var(--soft)}
+.doc.int{box-shadow:inset 4px 0 0 var(--mg)}
+.arh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}.arh h2{margin:0}.arh a{font-size:14px;font-weight:600;color:var(--mg)}
+.ar{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:24px}
+.ar a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:10px 14px;border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;border:2px solid var(--line)}
+.ar a:hover,.ar a:focus-visible{border-color:var(--cyd)}.ar a.int{box-shadow:inset 4px 0 0 var(--mg)}.ar a.idx{border-color:var(--mg)}
+.ar .k{font-size:12px;font-weight:600;color:var(--soft)}
+.fix{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--soft);padding:6px 8px;border-radius:8px;margin-left:6px}.fix[aria-pressed=true]{color:var(--mg)}.fix:focus-visible{outline:3px solid var(--mg)}
+#dbusca{width:100%;box-sizing:border-box;margin-top:8px}
+#zoom{width:min(1600px,calc(100% - 16px));max-width:none}
+.zh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--cy);color:#082224;font-weight:700}
+.zb{max-height:82vh;overflow:auto;background:#fff}.zb img{display:block;width:100%;min-width:900px}
+.n{border-left:4px solid var(--cyd);padding:6px 0 6px 14px}
+.n .m{font-size:13px;color:var(--soft)}
+.n p{margin:4px 0 0;white-space:pre-wrap}
+[hidden]{display:none!important}
+body:not(.dono) .sd{display:none!important}
+body:not(.real) .sr{display:none!important}
+.scroll{overflow-x:auto;margin-top:14px}
+.plan table{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+.plan th,.plan td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.plan th{font-size:13px;color:var(--soft);font-weight:700;background:var(--bg);position:sticky;top:0}
+.plan td.v,.plan th.v{text-align:right;white-space:nowrap}
+.plan tr.g td{background:var(--cy);color:#082224;font-weight:800;border:0}
+.plan tr.tot td{font-weight:800;font-size:16px;background:var(--card);border-top:2px solid var(--ink)}
+.plan tr[data-id]{cursor:pointer}.plan tr[data-id]:hover td{background:var(--card)}
+.stt{font-size:12px;font-weight:800;white-space:nowrap}.stt.fe{color:var(--ok)}.stt.em{color:var(--mg)}.stt.pe{color:var(--soft)}
+.ver{position:fixed;right:16px;bottom:16px;z-index:5}
+.priv{background:var(--mgs);border-radius:14px;padding:14px;display:grid;gap:10px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--mg);letter-spacing:.01em}
+.so{display:flex;grid-template-columns:none;gap:8px;align-items:center;font-weight:600}
+.so input{width:22px;height:22px;min-height:0;accent-color:var(--mg)}
+.p.int,.n.int{box-shadow:inset 4px 0 0 var(--mg)}.n.int{border-left-color:var(--mg)}
+.undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(150%);display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:999px;font-weight:600;transition:transform .2s;z-index:6}
+.undo.on{transform:translateX(-50%) translateY(0)}.undo .btn{min-height:40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <div class="brand"><div><h1>Arena Centauro</h1><p>Verão da Orla 2026/2027, Patamares, Salvador</p></div><span class="by">Prompsys</span></div>
+ <nav id="nav"><a href="#visao">Visão geral</a><a href="#planta">Planta 3D</a><a href="#fornecedores">Fornecedores</a><a href="#pendencias">Pendências</a><a href="#diario">Diário</a><a href="#materiais">Materiais</a><a href="#ideias">Ideias</a></nav>
+</div></header>
+<main class="w">
+ <p id="aviso" class="muted">Carregando os dados da central.</p>
+
+ <section id="v-visao">
+  <div id="arBox" hidden><div class="arh"><h2>Acesso rápido</h2><a href="#materiais">Todos os materiais</a></div><div class="ar" id="ar"></div></div>
+  <div class="hero">
+   <div class="count"><small id="cLabel">Faltam para a montagem</small><div class="n" id="cNum">-</div><small id="cFase"></small></div>
+   <div class="kpis">
+    <div class="kpi"><b id="kRef">-</b><span>Referência total dos fornecedores</span></div>
+    <div class="kpi"><b id="kNeg">-</b><span>Negociado até agora</span></div>
+    <div class="kpi"><b id="kDif">-</b><span>Diferença sobre a referência dos itens negociados</span></div>
+    <div class="kpi"><b id="kFec">-</b><span>Itens fechados</span></div>
+    <div class="kpi sd" style="grid-column:1/-1;background:var(--mgs)"><b id="kCom">-</b><span>Comissões e margens da Prompsys lançadas. Só você vê.</span></div>
+   </div>
+  </div>
+  <h2>Calendário</h2>
+  <div class="tl" id="tl"></div>
+  <h2>Próximas pendências</h2>
+  <div class="pl" id="prox"></div>
+ </section>
+
+ <section id="v-planta" hidden>
+  <div class="ph"><p class="muted">Maquete da implantação em escala real, montada a partir das pranchas de 03/11 (RV01, placas e grades, Pista Centauro). Arraste para girar, use a roda ou dois dedos para aproximar e toque num elemento para ver nome e medidas.</p><button class="btn" id="tela" type="button">Tela cheia</button></div>
+  <div class="mq" id="mq"><p class="muted" id="mqload">Abrindo a maquete.</p></div>
+  <p class="muted">Atualizada em 12/12 com as mudanças do Dudu de 11/12: sem postes de iluminação, banheiros na calçada, sem contêineres de posto médico, produção e depósito, tenda T011 ao lado da T010 com produção, apoio e depósito, placas de publicidade por quadra, ramal da pista no corredor entre as quadras e os dois corredores de 5 m abertos para a praia. Ainda a confirmar: a medida da arena (as pranchas dizem 100 × 50 m, o Dudu falou em 100 × 40 m), o ponto da calçada dos banheiros e o traçado exato da pista.</p>
+ </section>
+
+ <section id="v-fornecedores" hidden>
+  <div class="tools">
+   <input type="search" id="busca" placeholder="Buscar item, fornecedor ou categoria" aria-label="Buscar">
+   <div id="filtros" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+   <div class="sd" style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" type="button" data-modo="cards">Cartões</button><button class="chip" type="button" data-modo="plan">Planilha</button></div>
+  </div>
+  <p class="muted" id="resumoF"></p>
+  <div class="cards" id="cards"></div>
+  <div class="scroll plan" id="plan" hidden></div>
+ </section>
+
+ <section id="v-pendencias" hidden>
+  <form class="pform sd" id="pf">
+   <label>Pendência<input id="pt" required placeholder="O que precisa acontecer"></label>
+   <label>Responsável<select id="pr"><option>Dudu</option><option>Prompsys</option><option>Edson</option><option>Arquiteta</option><option>Fornecedor</option><option>Outro</option></select></label>
+   <label>Prazo<input type="date" id="pp"></label>
+   <button class="btn">Lançar</button>
+   <label class="so" style="grid-column:1/-1"><input type="checkbox" id="pPriv"> Só para mim (o Dudu não vê)</label>
+  </form>
+  <h2>Em aberto</h2><div class="pl" id="pa"></div>
+  <div id="duvBox"><h2>Dúvidas para a arquiteta</h2>
+  <p class="muted">Desconformidades e medidas a confirmar que apareceram nas pranchas, na maquete e nas plantas de sugestão.</p>
+  <div class="pl" id="duv"></div></div>
+  <h2>Concluídas</h2><div class="pl" id="pc"></div>
+ </section>
+
+ <section id="v-diario" hidden>
+  <form class="nform sd" id="nf">
+   <label>Registro<textarea id="nt" required placeholder="O que foi combinado, decidido ou observado"></textarea></label>
+   <div class="g2"><label>Assunto<select id="ng"><option>Fornecedor</option><option>Dudu</option><option>Legalização</option><option>Patrocinador</option><option>Montagem</option><option>Financeiro</option><option>Outro</option></select></label>
+   <div style="display:flex;align-items:end;justify-content:flex-end;gap:16px;flex-wrap:wrap"><label class="so"><input type="checkbox" id="nPriv"> Só para mim (o Dudu não vê)</label><button class="btn">Registrar</button></div></div>
+  </form>
+  <div class="nl" id="nl"></div>
+ </section>
+ <section id="v-materiais" hidden>
+  <h2 style="margin-top:8px">Plantas de sugestão da Prompsys</h2>
+  <p class="muted">Propostas desenhadas por cima da implantação do cliente. Não alteram o projeto: servem para conversar e decidir. Toque na planta para ver em tamanho grande.</p>
+  <div class="gal" id="gal"></div>
+  <h2>Documentos</h2>
+  <p class="muted" id="docAviso">Cada documento abre no seu próprio endereço; quem não tiver acesso a ele precisa receber o compartilhamento.</p>
+  <input type="search" id="dbusca" placeholder="Buscar documento" aria-label="Buscar documento">
+  <div class="docs" id="docs"></div>
+ </section>
+ <section id="v-ideias" hidden>
+  <h2 style="margin-top:8px">Ideias em debate</h2>
+  <p class="muted">Caminhos propostos pela Prompsys para conversar e decidir. Nada daqui entra no projeto sem aprovação.</p>
+  <div id="idl"></div>
+ </section>
+</main>
+<dialog id="zoom"><div class="zh"><span id="zt"></span><button type="button" class="btn l" id="zx">Fechar</button></div><div class="zb"><img id="zi" alt=""></div></dialog>
+
+<dialog id="dlg">
+ <form method="dialog" id="df">
+  <div class="dh"><div class="muted" id="dCat" style="color:#0b3a3c"></div><h3 id="dNome"></h3></div>
+  <div class="db">
+   <div class="refs"><div><b id="dRef"></b><span>Referência total</span></div><div><b id="dUni"></b><span>Por unidade</span></div><div><b id="dDia"></b><span>Por unidade por dia</span></div></div>
+   <p class="muted" id="dInc" style="margin:0"></p>
+   <p class="muted" id="dFonte" style="margin:0"></p>
+   <div class="g2">
+    <label>Situação<select id="fSt"><option value="a negociar">A negociar</option><option value="em negociação">Em negociação</option><option value="fechado">Fechado</option></select></label>
+    <label>Fornecedor<input id="fForn" placeholder="Nome do fornecedor"></label>
+    <label>Valor negociado (R$)<input id="fNeg" inputmode="decimal" placeholder="0,00"></label>
+   </div>
+   <label>Observações<textarea id="fNotas" placeholder="Condições, prazos, o que ficou combinado"></textarea></label>
+   <div class="priv sd">
+    <span class="tag">Só você vê</span>
+    <div class="g2">
+     <label>Meu teto (R$)<input id="fTeto" inputmode="decimal" placeholder="0,00"></label>
+     <label>Comissão ou margem da Prompsys (R$)<input id="fCom" inputmode="decimal" placeholder="0,00"></label>
+    </div>
+    <label>Notas internas da negociação<textarea id="fInt" placeholder="Estratégia, contrapropostas, margem, o que não vai para o Dudu"></textarea></label>
+   </div>
+   <p class="muted" id="dObs" style="margin:0"></p>
+  </div>
+  <div class="df"><button type="button" class="btn l" id="dX">Fechar</button><button type="button" class="btn sd" id="dS">Salvar</button></div>
+ </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<div class="undo" role="status"><span id="undoMsg"></span><button type="button" class="btn" id="undo">Desfazer</button></div>
+<button class="btn ver sr" id="ver" type="button">Ver como o Dudu vê</button>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const S={itens:[],pend:[],notas:[],neg:{},pint:[],intn:[],plantas:[],docs:[],docsint:[],ideias:[],duvidas:[]};let db=null,atual=null,filtro='Todos',dono=false,real=false,previa=false,modo=null;
+function aplicar(){dono=real&&!previa;document.body.classList.toggle('dono',dono);document.body.classList.toggle('real',real);
+ $('#ver').textContent=previa?'Voltar à minha visão':'Ver como o Dudu vê';tudo()}
+const todasP=()=>S.pend.map(p=>Object.assign({c:'pendencias'},p)).concat(dono?S.pint.map(p=>Object.assign({c:'pendint',int:1},p)):[]);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>typeof v==='number'&&isFinite(v)?v:null;
+const brl=v=>num(v)==null?'a definir':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:v>=1000?0:2,maximumFractionDigits:v>=1000?0:2});
+const parseBR=s=>{s=String(s||'').trim();if(!s)return null;const n=Number(s.replace(/[R$\s.]/g,'').replace(',','.'));return isFinite(n)?n:null};
+const hoje=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const dia=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const dmy=s=>s?s.split('-').reverse().slice(0,2).join('/'):'sem prazo';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+const stCls=s=>s==='fechado'?'fe':s==='em negociação'?'em':'';
+const stTxt=s=>s==='fechado'?'Fechado':s==='em negociação'?'Em negociação':'A negociar';
+
+const FASES=[
+ ['Pré-produção','2026-12-05','2026-12-27',0],
+ ['Montagem','2026-12-28','2026-12-30',1],
+ ['Montagem','2027-01-02','2027-01-06',1],
+ ['Evento, semana 1','2027-01-07','2027-01-10',0],
+ ['Evento, semana 2','2027-01-14','2027-01-17',0],
+ ['Evento, semana 3','2027-01-21','2027-01-24',0],
+ ['Corrida de Iemanjá','2027-01-31','2027-01-31',1],
+ ['Desmontagem e assessoria','2027-02-01','2027-02-03',0]];
+const INI=dia('2026-12-05'),FIM=dia('2027-02-03'),SPAN=(FIM-INI)/864e5+1;
+
+function visao(){
+ const h=hoje(),mont=dia('2026-12-28'),dd=Math.round((mont-h)/864e5);
+ if(dd>0){$('#cNum').textContent=dd;$('#cLabel').textContent=dd===1?'Falta 1 dia para a montagem':'Dias até a montagem, em 28/12';}
+ else{const fim=dia('2027-02-03');const r=Math.round((fim-h)/864e5);$('#cLabel').textContent='Dias até o fim da assessoria, em 03/02';$('#cNum').textContent=Math.max(r,0)}
+ const f=FASES.find(x=>h>=dia(x[1])&&h<=dia(x[2]));
+ $('#cFase').textContent=(f?'Hoje: '+f[0]+'. ':'')+(h<=dia('2027-01-06')?'Prompsys em acompanhamento integral até 06/01.':'Prompsys em assessoria até 03/02.');
+ const it=S.itens,ref=it.reduce((a,x)=>a+(num(x.ref)||0),0),negs=it.filter(x=>num(x.negociado)!=null);
+ const neg=negs.reduce((a,x)=>a+x.negociado,0),refNeg=negs.reduce((a,x)=>a+(num(x.ref)||0),0);
+ $('#kRef').textContent=brl(ref);$('#kNeg').textContent=negs.length?brl(neg):'R$ 0';
+ $('#kDif').textContent=negs.length?brl(refNeg-neg):'R$ 0';
+ $('#kFec').textContent=it.filter(x=>x.status==='fechado').length+' de '+it.length;
+ const com=Object.values(S.neg).filter(n=>num(n.comissao)!=null);$('#kCom').textContent=com.length?brl(com.reduce((a,n)=>a+n.comissao,0)):'R$ 0';
+ const pos=d=>((dia(d)-INI)/864e5)/SPAN*100,hp=((h-INI)/864e5)/SPAN*100;
+ const mark=hp>=0&&hp<=100?`<i class="hoje" style="left:${hp}%" title="Hoje"></i>`:'';
+ $('#tl').innerHTML=FASES.map(x=>`<div class="r"><span>${esc(x[0])}, ${dmy(x[1])}${x[1]!==x[2]?' a '+dmy(x[2]):''}</span><div class="bar"><i class="seg${x[3]?' m':''}" style="left:${pos(x[1])}%;width:${Math.max(((dia(x[2])-dia(x[1]))/864e5+1)/SPAN*100,1.2)}%"></i>${mark}</div></div>`).join('');
+ const ab=todasP().filter(p=>!p.feito).sort(ordP).slice(0,5);
+ $('#prox').innerHTML=ab.length?ab.map(pHTML).join(''):'<p class="muted">Nenhuma pendência em aberto.</p>';
+}
+
+const FILT=['Todos','A negociar','Em negociação','Fechado','Sem referência'];
+function fornecedores(){
+ $('#filtros').innerHTML=FILT.map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${f===filtro}">${esc(f)}</button>`).join('');
+ const q=$('#busca').value.trim().toLowerCase(),tot=S.itens.reduce((a,x)=>a+(num(x.ref)||0),0);
+ let l=S.itens.slice().sort((a,b)=>(num(b.ref)||-1)-(num(a.ref)||-1)||String(a.nome).localeCompare(b.nome));
+ if(q)l=l.filter(x=>[x.nome,x.cat,x.fornecedor,x.incluido].join(' ').toLowerCase().includes(q));
+ if(filtro==='Sem referência')l=l.filter(x=>num(x.ref)==null);
+ else if(filtro!=='Todos')l=l.filter(x=>stTxt(x.status)===filtro);
+ $('#resumoF').textContent=l.length+' itens. '+(dono?'Toque em um item para ver o que está incluído e lançar teto e valor negociado.':'Toque em um item para ver o que está incluído e a situação da contratação.');
+ const m=dono?(modo||'cards'):'plan';
+ document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modo===m)));
+ $('#cards').hidden=m!=='cards';$('#plan').hidden=m!=='plan';
+ if(m==='plan'){planilha(l);return}
+ $('#cards').innerHTML=l.map(x=>{const r=num(x.ref),u=r!=null&&num(x.qtd)?r/x.qtd:null,d=u!=null&&num(x.dias)?u/x.dias:null;
+  return `<button class="it" data-id="${esc(x.id)}"><span class="cat">${esc(x.cat)}</span><h3>${esc(x.nome)}</h3>
+  <span class="v">${brl(r)}</span><span class="u">${r==null?'Sem preço de referência':(num(x.qtd)>1?brl(u)+' por unidade':'')+(d!=null?(num(x.qtd)>1?', ':'')+brl(d)+' por dia':'')}</span>
+  ${r!=null&&tot?`<div class="peso" title="Peso no total"><i style="width:${Math.max(r/tot*100,1)}%"></i></div>`:''}
+  <span class="st ${stCls(x.status)}">${stTxt(x.status)}</span>${num(x.negociado)!=null?`<span class="neg">Negociado: ${brl(x.negociado)}${x.fornecedor?' com '+esc(x.fornecedor):''}</span>`:''}</button>`}).join('');
+}
+
+const CATS=['Estrutura','Estrutura esportiva','Comunicação visual','Staff','Serviços','A&B'];
+const stP=x=>x.status==='fechado'?['FECHADO','fe']:x.status==='em negociação'?['EM NEGOCIAÇÃO','em']:num(x.ref)==null?['PENDENTE','pe']:/^Estimativa/.test(x.fonte||'')?['ESTIMADO','pe']:['ORÇADO',''];
+const vv=v=>num(v)==null?'':brl(v);
+function planilha(l){
+ const cats=CATS.concat([...new Set(l.map(x=>x.cat))].filter(c=>!CATS.includes(c)));
+ const soma=(a,f)=>a.reduce((s,x)=>s+(num(f(x))||0),0),dif=a=>soma(a.filter(x=>num(x.ref)!=null&&num(x.negociado)!=null),x=>x.ref-x.negociado);
+ let h='<table><thead><tr><th>Status</th><th>Item</th><th>Fornecedor</th><th class="v">Qtd</th><th class="v">Dias</th><th class="v">Valor unitário</th><th class="v">Valor previsto</th><th class="v">Valor fechado</th><th class="v">Diferença</th></tr></thead><tbody>';
+ cats.forEach(c=>{const a=l.filter(x=>x.cat===c).sort((p,q)=>(num(q.ref)||-1)-(num(p.ref)||-1)||String(p.nome).localeCompare(q.nome));if(!a.length)return;
+  h+=`<tr class="g"><td colspan="6">${esc(c)}</td><td class="v">${brl(soma(a,x=>x.ref))}</td><td class="v">${vv(soma(a,x=>x.negociado)||null)}</td><td class="v">${vv(dif(a)||null)}</td></tr>`;
+  h+=a.map(x=>{const[s,k]=stP(x),r=num(x.ref),u=r!=null&&num(x.qtd)?r/x.qtd:null,d=r!=null&&num(x.negociado)!=null?r-x.negociado:null;
+   return `<tr data-id="${esc(x.id)}"><td><span class="stt ${k}">${s}</span></td><td>${esc(x.nome)}</td><td>${esc(x.fornecedor||'')}</td><td class="v">${num(x.qtd)??''}</td><td class="v">${num(x.dias)??''}</td><td class="v">${vv(u)}</td><td class="v">${vv(r)}</td><td class="v">${vv(x.negociado)}</td><td class="v">${vv(d)}</td></tr>`}).join('')});
+ h+=`<tr class="tot"><td colspan="6">Total geral</td><td class="v">${brl(soma(l,x=>x.ref))}</td><td class="v">${brl(soma(l,x=>x.negociado))}</td><td class="v">${brl(dif(l))}</td></tr></tbody></table>`;
+ $('#plan').innerHTML=h;
+}
+
+function abrir(id){
+ const x=S.itens.find(i=>i.id===id);if(!x)return;atual=id;
+ const r=num(x.ref),u=r!=null&&num(x.qtd)?r/x.qtd:null,d=u!=null&&num(x.dias)?u/x.dias:null;
+ $('#dCat').textContent=x.cat||'';$('#dNome').textContent=x.nome;
+ $('#dRef').textContent=brl(r);$('#dUni').textContent=u==null?'a definir':brl(u)+(num(x.qtd)?' ('+x.qtd+' un.)':'');
+ $('#dDia').textContent=d==null?'a definir':brl(d)+' ('+x.dias+' dias)';
+ $('#dInc').textContent=x.incluido?'Incluído: '+x.incluido:'';
+ $('#dFonte').textContent=x.fonte?'Fonte: '+x.fonte:'Sem fonte de referência.';
+ $('#dObs').textContent=x.obs?'Atenção: '+x.obs:'';
+ const n=S.neg[id]||{},br=v=>num(v)!=null?v.toLocaleString('pt-BR'):'';
+ $('#fNeg').value=br(x.negociado);
+ $('#fForn').value=x.fornecedor||'';$('#fNotas').value=x.notas||'';$('#fSt').value=x.status||'a negociar';
+ $('#fTeto').value=br(n.teto);$('#fCom').value=br(n.comissao);$('#fInt').value=n.notasInt||'';
+ ['#fSt','#fForn','#fNeg','#fNotas'].forEach(s=>{$(s).disabled=!dono});
+ $('#dlg').showModal();
+}
+async function salvarItem(){
+ if(!db||!atual||!dono)return;const b=$('#dS');b.disabled=true;
+ const pub={negociado:parseBR($('#fNeg').value),fornecedor:$('#fForn').value.trim(),notas:$('#fNotas').value.trim(),status:$('#fSt').value};
+ const priv={teto:parseBR($('#fTeto').value),comissao:parseBR($('#fCom').value),notasInt:$('#fInt').value.trim()};
+ try{await db.doc('itens/'+atual).update(pub);await db.doc('negociacao/'+atual).set(priv);$('#dlg').close();toast('Salvo')}catch(e){toast('Não foi possível salvar')}finally{b.disabled=false}
+}
+
+const ordP=(a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999');
+function pHTML(p){const late=!p.feito&&p.prazo&&dia(p.prazo)<hoje();
+ return `<div class="p${p.feito?' done':''}${late?' late':''}${p.int?' int':''}"><input type="checkbox" data-p="${esc(p.id)}" data-c="${esc(p.c)}" ${p.feito?'checked':''} ${dono?'':'disabled'} aria-label="Concluída"><div><div class="t">${esc(p.texto)}</div><div class="m">${p.int?'<span class="tag">Só você vê</span> ':''}${esc(p.resp||'Sem responsável')}, <b>${late?'atrasada desde '+dmy(p.prazo):dmy(p.prazo)}</b></div></div>${dono?`<button class="x" data-del="${esc(p.id)}" data-c="${esc(p.c)}" aria-label="Apagar pendência">Apagar</button>`:'<span></span>'}</div>`}
+function pendencias(){
+ const all=todasP(),ab=all.filter(p=>!p.feito).sort(ordP),co=all.filter(p=>p.feito).sort((a,b)=>(b.concluida||'').localeCompare(a.concluida||''));
+ $('#pa').innerHTML=ab.length?ab.map(pHTML).join(''):'<p class="muted">Nenhuma pendência em aberto.</p>';
+ $('#pc').innerHTML=co.length?co.map(pHTML).join(''):'<p class="muted">Nada concluído ainda.</p>';
+}
+function diario(){
+ const l=S.notas.concat(dono?S.intn.map(n=>Object.assign({int:1},n)):[]).sort((a,b)=>(b.em||'').localeCompare(a.em||''));
+ $('#nl').innerHTML=l.length?l.map(n=>`<div class="n${n.int?' int':''}"><div class="m">${n.int?'<span class="tag">Só você vê</span> ':''}${esc(n.assunto||'')},${esc(new Date(n.em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</div><p>${esc(n.texto)}</p></div>`).join(''):'<p class="muted">Nenhum registro ainda.</p>';
+}
+function materiais(){
+ const pl=S.plantas.slice().sort((a,b)=>(a.ordem||99)-(b.ordem||99));
+ $('#gal').innerHTML=pl.length?pl.map(p=>/^[\w.\-\/]+\.(png|jpg|webp)$/.test(p.arquivo||'')?`<button class="pl2" data-z="${esc(p.arquivo)}" data-t="${esc(p.titulo)}"><img src="${esc(p.arquivo)}" alt="${esc(p.titulo)}" loading="lazy"><div><b>${esc(p.titulo)}</b><span>${esc(p.descricao||'')}${p.atualizada?' Atualizada em '+esc(p.atualizada)+'.':''}</span></div></button>`:'').join(''):'<p class="muted">Nenhuma planta de sugestão ainda.</p>';
+ const q=norm($('#dbusca').value.trim());
+ const todos=S.docs.concat(dono?S.docsint.map(d=>Object.assign({int:1},d)):[]).sort((a,b)=>(b.em||'').localeCompare(a.em||''));
+ const ds=q?todos.filter(d=>norm([d.titulo,d.tipo,d.descricao].join(' ')).includes(q)):todos;
+ $('#docs').innerHTML=ds.length?ds.map(d=>{const ok=/^https:\/\//.test(d.url||'');return `<div class="doc${d.int?' int':''}">${ok?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.titulo)}</a>`:`<b>${esc(d.titulo)}</b>`}<span class="k">${d.int?'<span class="tag">Só você vê</span> ':''}${esc(d.tipo||'')}${dono?`<button class="fix" data-fix="${d.int?'docsint':'docs'}/${esc(d.id)}" aria-pressed="${d.fixado?'true':'false'}">${d.fixado?'No acesso rápido':'Fixar'}</button>`:''}</span><span class="m">${esc(d.descricao||'')}${d.em?' · '+esc(new Date(d.em).toLocaleDateString('pt-BR')):''}</span></div>`}).join(''):'<p class="muted">Nenhum documento ainda.</p>';
+}
+const ST_ID={'em debate':['Em debate',''],'escolhida':['Escolhida','fe'],'descartada':['Descartada','']};
+function ideias(){
+ const l=S.ideias.slice().sort((a,b)=>String(a.tema).localeCompare(b.tema)||(a.ordem||99)-(b.ordem||99));
+ const temas=[...new Set(l.map(x=>x.tema))];
+ $("#idl").innerHTML=temas.length?temas.map(t=>{const a=l.filter(x=>x.tema===t),p=a.find(x=>x.pergunta);
+  return `<div class="tema"><h3>${esc(t)}</h3>${p?`<p>${esc(p.pergunta)}</p>`:''}<div class="ids">${a.map(x=>{const[s,k]=ST_ID[x.status]||ST_ID['em debate'],img=/^[\w.\-\/]+\.(png|jpg|webp)$/.test(x.planta||'');
+   return `<article class="idc${x.recomendado?' rec':''}${x.status==='escolhida'?' esc':''}${x.status==='descartada'?' des':''}">
+   ${x.recomendado?'<span class="tag">Recomendação da Prompsys</span>':''}<h4>${esc(x.nome)}</h4><p class="ideia">${esc(x.ideia||'')}</p>
+   ${Array.isArray(x.como)&&x.como.length?`<ul>${x.como.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+   ${x.risco?`<p class="risco"><b>Risco:</b> ${esc(x.risco)}</p>`:''}${x.recomendado&&x.motivo?`<p class="mot">${esc(x.motivo)}</p>`:''}
+   ${img?`<button class="pl3" data-z="${esc(x.planta)}" data-t="${esc(x.nome)}"><img src="${esc(x.planta)}" alt="Planta: ${esc(x.nome)}" loading="lazy"></button>`:''}
+   <div class="sel"><span class="st ${k}">${s}</span>${dono?`<button data-ideia="${esc(x.id)}" data-s="escolhida">Escolher</button><button data-ideia="${esc(x.id)}" data-s="descartada">Descartar</button>${x.status&&x.status!=='em debate'?`<button data-ideia="${esc(x.id)}" data-s="em debate">Reabrir</button>`:''}`:''}</div></article>`}).join('')}</div></div>`}).join(''):'<p class="muted">Nenhuma ideia em debate.</p>';
+}
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function acesso(){
+ const fx=S.docs.concat(dono?S.docsint.map(d=>Object.assign({int:1},d)):[]).filter(d=>d.fixado&&/^https:\/\//.test(d.url||'')).sort((a,b)=>(a.fixOrdem||99)-(b.fixOrdem||99)||(b.em||'').localeCompare(a.em||''));
+ const deb=S.ideias.filter(x=>(x.status||'em debate')==='em debate').length,dva=S.duvidas.filter(d=>d.status!=='respondida').length;
+ const h=fx.map(d=>`<a class="${d.int?'int':''}" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.titulo)}<span class="k">${d.int?'Só você vê · ':''}${esc(d.tipo||'')}</span></a>`).join('')+(deb?`<a class="idx" href="#ideias">Ideias em debate<span class="k">${deb} ${deb>1?'caminhos esperando decisão':'caminho esperando decisão'}</span></a>`:'')+(dva?`<a class="idx" href="#pendencias">Dúvidas para a arquiteta<span class="k">${dva} em aberto</span></a>`:'');
+ $('#ar').innerHTML=h;$('#arBox').hidden=!h;
+}
+function duvidas(){
+ const l=S.duvidas.slice().sort((a,b)=>(a.status==='respondida')-(b.status==='respondida')||(a.ordem||99)-(b.ordem||99));
+ $('#duvBox').hidden=!l.length;
+ $('#duv').innerHTML=l.map(d=>{const ok=d.status==='respondida';return `<div class="dv${ok?' ok':''}"><span class="st${ok?' fe':''}">${ok?'Respondida':'Em aberto'}</span><div class="t">${esc(d.pergunta)}</div>
+  ${d.onde?`<p class="m"><b>Onde apareceu:</b> ${esc(d.onde)}</p>`:''}${d.muda?`<p class="m"><b>O que muda:</b> ${esc(d.muda)}</p>`:''}
+  ${d.resposta?`<p class="r"><b>Resposta:</b> ${esc(d.resposta)}</p>`:''}
+  ${dono?`<input data-resp="${esc(d.id)}" placeholder="${ok?'Corrigir a resposta':'Anotar a resposta da arquiteta'}" aria-label="Resposta da arquiteta">`:''}</div>`}).join('');
+}
+function tudo(){visao();fornecedores();pendencias();diario();materiais();ideias();duvidas();acesso()}
+
+const VIEWS=['visao','planta','fornecedores','pendencias','diario','materiais','ideias'];
+function rota(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'visao';
+ VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v});
+ if(v==='planta'&&!$('#mq iframe')){const f=document.createElement('iframe');f.src='../';f.title='Maquete 3D da arena';f.setAttribute('allowfullscreen','');f.onload=()=>{const l=$('#mqload');if(l)l.remove()};$('#mq').appendChild(f)}document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v))}
+addEventListener('hashchange',rota);rota();
+$('#tela').addEventListener('click',async()=>{try{await $('#mq').requestFullscreen()}catch(_){toast('Tela cheia indisponível aqui')}});
+
+$('#filtros').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filtro=b.dataset.f;fornecedores()}});
+$('#busca').addEventListener('input',fornecedores);
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)abrir(b.dataset.id)});
+$('#plan').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)abrir(b.dataset.id)});
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;$('#zi').src=b.dataset.z;$('#zi').alt=b.dataset.t;$('#zt').textContent=b.dataset.t;$('#zoom').showModal()});
+$('#zx').addEventListener('click',()=>$('#zoom').close());
+$('#dbusca').addEventListener('input',materiais);
+$('#duv').addEventListener('change',async e=>{const i=e.target.closest('[data-resp]');if(!i||!db||!dono)return;const v=i.value.trim();if(!v)return;
+ try{await db.doc('duvidas/'+i.dataset.resp).update({resposta:v,status:'respondida',respondida:new Date().toISOString()});toast('Resposta anotada')}catch(_){toast('Não foi possível salvar')}});
+$('#docs').addEventListener('click',async e=>{const b=e.target.closest('[data-fix]');if(!b||!db||!dono)return;const on=b.getAttribute('aria-pressed')!=='true';
+ try{await db.doc(b.dataset.fix).update({fixado:on});toast(on?'Fixado no acesso rápido':'Tirado do acesso rápido')}catch(_){toast('Não foi possível salvar')}});
+$("#idl").addEventListener('click',async e=>{const z=e.target.closest('[data-z]');if(z){$('#zi').src=z.dataset.z;$('#zi').alt=z.dataset.t;$('#zt').textContent=z.dataset.t;$('#zoom').showModal();return}
+ const b=e.target.closest('[data-ideia]');if(!b||!db||!dono)return;
+ try{await db.doc('ideias/'+b.dataset.ideia).update({status:b.dataset.s,decidida:b.dataset.s==='em debate'?'':new Date().toISOString()});toast('Salvo')}catch(_){toast('Não foi possível salvar')}});
+document.querySelectorAll('[data-modo]').forEach(b=>b.addEventListener('click',()=>{modo=b.dataset.modo;fornecedores()}));
+$('#ver').addEventListener('click',()=>{previa=!previa;aplicar();toast(previa?'Visão do Dudu: sem teto, comissões e registros internos':'De volta à sua visão')});
+$('#dX').addEventListener('click',()=>$('#dlg').close());
+$('#dS').addEventListener('click',salvarItem);
+const COLS=['pendencias','pendint'];
+document.addEventListener('change',async e=>{const d=e.target.dataset||{},id=d.p,c=d.c;if(!id||!db||!dono||!COLS.includes(c))return;
+ const feito=e.target.checked;try{await db.doc(c+'/'+id).update({feito,concluida:feito?new Date().toISOString():''});desfazer(c,id,feito)}catch(_){toast('Não foi possível salvar')}});
+// barra de desfazer: cada marcação fica 8 segundos com a opção de voltar
+let undoT=null;
+function desfazer(c,id,feito){const b=$('#undo');$('#undoMsg').textContent=feito?'Pendência marcada como concluída.':'Pendência reaberta.';
+ b.onclick=async()=>{clearTimeout(undoT);b.parentElement.classList.remove('on');try{await db.doc(c+'/'+id).update({feito:!feito,concluida:!feito?new Date().toISOString():''});toast('Desfeito')}catch(_){toast('Não foi possível desfazer')}};
+ b.parentElement.classList.add('on');clearTimeout(undoT);undoT=setTimeout(()=>b.parentElement.classList.remove('on'),8000)}
+document.addEventListener('click',async e=>{const d=e.target.dataset||{},id=d.del,c=d.c;if(!id||!db||!dono||!COLS.includes(c))return;
+ if(d.ok!=='1'){d.ok='1';e.target.textContent='Confirmar';setTimeout(()=>{d.ok='';e.target.textContent='Apagar'},3000);return}
+ try{await db.doc(c+'/'+id).delete();toast('Apagada')}catch(_){toast('Não foi possível apagar')}});
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+$('#pf').addEventListener('submit',async e=>{e.preventDefault();if(!db||!dono)return;const t=$('#pt').value.trim();if(!t)return;
+ const c=$('#pPriv').checked?'pendint':'pendencias';
+ try{await db.doc(c+'/'+uid()).set({texto:t,resp:$('#pr').value,prazo:$('#pp').value||'',feito:false,concluida:'',em:new Date().toISOString()});$('#pt').value='';$('#pp').value='';$('#pPriv').checked=false;toast('Pendência lançada')}catch(_){toast('Não foi possível salvar')}});
+$('#nf').addEventListener('submit',async e=>{e.preventDefault();if(!db||!dono)return;const t=$('#nt').value.trim();if(!t)return;
+ const c=$('#nPriv').checked?'internas':'notas';
+ try{await db.doc(c+'/'+uid()).set({texto:t,assunto:$('#ng').value,em:new Date().toISOString()});$('#nt').value='';$('#nPriv').checked=false;toast('Registrado')}catch(_){toast('Não foi possível salvar')}});
+
+tudo();
+(async()=>{try{const r=await fetch('dados.json',{cache:'no-store'});const D=await r.json();
+ ['itens','pend','notas','plantas','docs','ideias','duvidas'].forEach(k=>{S[k]=D[k]||[]});
+ $('#aviso').textContent='Cópia de leitura da central, atualizada em '+new Date(D.atualizado).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})+'.';tudo()}
+ catch(e){$('#aviso').textContent='Não foi possível carregar os dados agora. Confira a conexão e abra de novo.'}})();
+}
+</script>
+</body>
+</html>
