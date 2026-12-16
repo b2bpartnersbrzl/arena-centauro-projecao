@@ -289,19 +289,19 @@ const stCls=s=>s==='fechado'?'fe':s==='em negociação'?'em':'';
 const stTxt=s=>s==='fechado'?'Fechado':s==='em negociação'?'Em negociação':'A negociar';
 
 const FASES=[
- ['Pré-produção','2026-12-05','2026-12-27',0],
- ['Montagem','2026-12-28','2026-12-30',1],
+ ['Pré-produção','2026-12-05','2027-01-01',0],
  ['Montagem','2027-01-02','2027-01-06',1],
  ['Evento, semana 1','2027-01-07','2027-01-10',0],
  ['Evento, semana 2','2027-01-14','2027-01-17',0],
  ['Evento, semana 3','2027-01-21','2027-01-24',0],
  ['Corrida de Iemanjá','2027-01-31','2027-01-31',1],
- ['Desmontagem e assessoria','2027-02-01','2027-02-03',0]];
-const INI=dia('2026-12-05'),FIM=dia('2027-02-03'),SPAN=(FIM-INI)/864e5+1;
+ ['Assessoria','2027-02-01','2027-02-03',0],
+ ['Desmontagem','2027-02-03','2027-02-04',1]];
+const INI=dia('2026-12-05'),FIM=dia('2027-02-04'),SPAN=(FIM-INI)/864e5+1;
 
 function visao(){
- const h=hoje(),mont=dia('2026-12-28'),dd=Math.round((mont-h)/864e5);
- if(dd>0){$('#cNum').textContent=dd;$('#cLabel').textContent=dd===1?'Falta 1 dia para a montagem':'Dias até a montagem, em 28/12';}
+ const h=hoje(),mont=dia('2027-01-02'),dd=Math.round((mont-h)/864e5);
+ if(dd>0){$('#cNum').textContent=dd;$('#cLabel').textContent=dd===1?'Falta 1 dia para a montagem':'Dias até a montagem, em 02/01';}
  else{const fim=dia('2027-02-03');const r=Math.round((fim-h)/864e5);$('#cLabel').textContent='Dias até o fim da assessoria, em 03/02';$('#cNum').textContent=Math.max(r,0)}
  const f=FASES.find(x=>h>=dia(x[1])&&h<=dia(x[2]));
  $('#cFase').textContent=(f?'Hoje: '+f[0]+'. ':'')+(h<=dia('2027-01-06')?'Prompsys em acompanhamento integral até 06/01.':'Prompsys em assessoria até 03/02.');
