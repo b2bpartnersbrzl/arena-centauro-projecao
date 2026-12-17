@@ -97,7 +97,7 @@ body{display:block}
 <div id="layers"></div>
 
 
-<p class="note" style="margin-top:10px">Estudo da Prompsys para a área das quadras centrais, retiradas em 17/12. Treliça em módulos de 12 x 12 m, 16 colunas e nenhuma diante das frentes do palco; tiras de voal de 1,20 m lado a lado logo acima do beiral do palco, cobrindo o palco e o LED. Palco como unidade: 6 x 6 m, LED de testeira nas 4 frentes e beiral acima do LED. Alturas estimadas para estudo: palco 1,20 m, beiral a 7,90 m, LED de 3,50 m. Na versão com postes, os postes de eucalipto ficam na mesma altura (cerca de 8,5 m) e o voal fica preso só em cabos, sem traves. Sol calculado para 15 de janeiro em Patamares, horário de Brasília.</p>
+<p class="note" style="margin-top:10px">Estudo da Prompsys para a área das quadras centrais, retiradas em 17/12. Treliça em módulos de 12 x 12 m, 16 colunas e nenhuma diante das frentes do palco; tiras de voal de 1,20 m lado a lado logo acima do beiral do palco, cobrindo o palco e o LED. Palco como unidade: 6 x 6 m, LED de testeira nas 4 frentes e beiral acima do LED. Alturas estimadas para estudo: palco 1,20 m, beiral a 7,90 m, LED de 3,00 m de altura por 6,00 m. Na versão com postes, os postes de eucalipto ficam na mesma altura (cerca de 8,5 m) e o voal fica preso só em cabos, sem traves. Sol calculado para 15 de janeiro em Patamares, horário de Brasília.</p>
 </aside>
 </div>
 
@@ -179,14 +179,14 @@ box(g,nx-.03,z0-1,.06,10,.07,0,{n:'Rede'},2.4,white);}
 /* palco */
 const HB=7.9,HV=HB+.6; /* beiral estimado para estudo; treliça e voal logo acima dele, cobrindo o palco e o LED */
 box(G.palco,44.8,26,6,6,1.2,'#f28c28',{n:'Palco',d:'6 × 6 m',a:'Altura de 1,2 m estimada'});
-{const iPa={n:'Palco: unidade com cobertura e LED',d:'Palco 6 × 6 m, LED de testeira nas 4 frentes, beiral acima do LED',a:'Alturas estimadas para estudo: beiral a 7,9 m, LED de 3,5 m'};
+{const iPa={n:'Palco: unidade com cobertura e LED',d:'Palco 6 × 6 m, LED de testeira nas 4 frentes, beiral acima do LED',a:'Alturas estimadas para estudo: beiral a 7,9 m, LED de 3 x 6 m'};
 const col=M('#2b3036',{metalness:.5,roughness:.4});
 /* colunas do palco em treliça crua: montadas depois que a função de treliça existe */
 const cobM=M('#f3f1ec',{roughness:.9});box(G.palco,43.8,25,8,8,.25,0,iPa,HB,cobM);
-const lc=document.createElement('canvas');lc.width=512;lc.height=300;const lx=lc.getContext('2d');const gr=lx.createLinearGradient(0,0,512,300);gr.addColorStop(0,'#0b4fd8');gr.addColorStop(1,'#00b9d6');lx.fillStyle=gr;lx.fillRect(0,0,512,300);lx.fillStyle='#fff';lx.font='bold 92px Barlow Condensed, sans-serif';lx.textAlign='center';lx.fillText('CENTAURO',256,182);
+const lc=document.createElement('canvas');lc.width=512;lc.height=256;const lx=lc.getContext('2d');const gr=lx.createLinearGradient(0,0,512,300);gr.addColorStop(0,'#0b4fd8');gr.addColorStop(1,'#00b9d6');lx.fillStyle=gr;lx.fillRect(0,0,512,256);lx.fillStyle='#fff';lx.font='bold 92px Barlow Condensed, sans-serif';lx.textAlign='center';lx.fillText('CENTAURO',256,160);
 const ledM=new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(lc),emissive:'#ffffff',emissiveMap:new THREE.CanvasTexture(lc),emissiveIntensity:.55,roughness:.6});
-const iL={n:'LED de testeira',d:'6 × 3,5 m, um em cada frente do palco',a:'Parte do palco; altura estimada'};
-const led=(x,z,w,d,ry)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,3.5,d),ledM);m.position.set(X(x),HB-1.75,Z(z));m.rotation.y=ry||0;G.palco.add(tag(m,iL));};
+const iL={n:'LED de testeira',d:'6 × 3 m, um em cada frente do palco',a:'Parte do palco; altura estimada'};
+const led=(x,z,w,d,ry)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,3,d),ledM);m.position.set(X(x),HB-1.5,Z(z));m.rotation.y=ry||0;G.palco.add(tag(m,iL));};
 led(47.8,26.1,6,.2);led(47.8,31.9,6,.2);led(44.9,29,.2,6);led(50.7,29,.2,6);}
 
 /* entorno real, do OpenStreetMap (ODbL): calçada, ciclovia, vias, prédios, vegetação, praia e linha do mar, na posição verdadeira */
