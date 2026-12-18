@@ -174,7 +174,6 @@ body:not(.real) .sr{display:none!important}
     <div class="kpi"><b id="kNeg">-</b><span>Negociado até agora</span></div>
     <div class="kpi"><b id="kDif">-</b><span>Diferença sobre a referência dos itens negociados</span></div>
     <div class="kpi"><b id="kFec">-</b><span>Itens fechados</span></div>
-    <div class="kpi sd" style="grid-column:1/-1;background:var(--mgs)"><b id="kCom">-</b><span>Comissões e margens da Prompsys lançadas. Só você vê.</span></div>
    </div>
   </div>
   <h2>Calendário</h2>
@@ -201,13 +200,6 @@ body:not(.real) .sr{display:none!important}
  </section>
 
  <section id="v-pendencias" hidden>
-  <form class="pform sd" id="pf">
-   <label>Pendência<input id="pt" required placeholder="O que precisa acontecer"></label>
-   <label>Responsável<select id="pr"><option>Dudu</option><option>Prompsys</option><option>Edson</option><option>Arquiteta</option><option>Fornecedor</option><option>Outro</option></select></label>
-   <label>Prazo<input type="date" id="pp"></label>
-   <button class="btn">Lançar</button>
-   <label class="so" style="grid-column:1/-1"><input type="checkbox" id="pPriv"> Só para mim (o Dudu não vê)</label>
-  </form>
   <h2>Em aberto</h2><div class="pl" id="pa"></div>
   <div id="duvBox"><h2>Dúvidas para a arquiteta</h2>
   <p class="muted">Desconformidades e medidas a confirmar que apareceram nas pranchas, na maquete e nas plantas de sugestão.</p>
@@ -216,11 +208,6 @@ body:not(.real) .sr{display:none!important}
  </section>
 
  <section id="v-diario" hidden>
-  <form class="nform sd" id="nf">
-   <label>Registro<textarea id="nt" required placeholder="O que foi combinado, decidido ou observado"></textarea></label>
-   <div class="g2"><label>Assunto<select id="ng"><option>Fornecedor</option><option>Dudu</option><option>Legalização</option><option>Patrocinador</option><option>Montagem</option><option>Financeiro</option><option>Outro</option></select></label>
-   <div style="display:flex;align-items:end;justify-content:flex-end;gap:16px;flex-wrap:wrap"><label class="so"><input type="checkbox" id="nPriv"> Só para mim (o Dudu não vê)</label><button class="btn">Registrar</button></div></div>
-  </form>
   <div class="nl" id="nl"></div>
  </section>
  <section id="v-materiais" hidden>
@@ -253,30 +240,21 @@ body:not(.real) .sr{display:none!important}
     <label>Valor negociado (R$)<input id="fNeg" inputmode="decimal" placeholder="0,00"></label>
    </div>
    <label>Observações<textarea id="fNotas" placeholder="Condições, prazos, o que ficou combinado"></textarea></label>
-   <div class="priv sd">
-    <span class="tag">Só você vê</span>
-    <div class="g2">
-     <label>Meu teto (R$)<input id="fTeto" inputmode="decimal" placeholder="0,00"></label>
-     <label>Comissão ou margem da Prompsys (R$)<input id="fCom" inputmode="decimal" placeholder="0,00"></label>
-    </div>
-    <label>Notas internas da negociação<textarea id="fInt" placeholder="Estratégia, contrapropostas, margem, o que não vai para o Dudu"></textarea></label>
-   </div>
    <p class="muted" id="dObs" style="margin:0"></p>
   </div>
-  <div class="df"><button type="button" class="btn l" id="dX">Fechar</button><button type="button" class="btn sd" id="dS">Salvar</button></div>
+  <div class="df"><button type="button" class="btn l" id="dX">Fechar</button></div>
  </form>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="undo" role="status"><span id="undoMsg"></span><button type="button" class="btn" id="undo">Desfazer</button></div>
-<button class="btn ver sr" id="ver" type="button">Ver como o Dudu vê</button>
+
 
 <script>
 {
 const $=s=>document.querySelector(s);
-const S={itens:[],pend:[],notas:[],neg:{},pint:[],intn:[],plantas:[],docs:[],docsint:[],ideias:[],duvidas:[]};let db=null,atual=null,filtro='Todos',dono=false,real=false,previa=false,modo=null;
-function aplicar(){dono=real&&!previa;document.body.classList.toggle('dono',dono);document.body.classList.toggle('real',real);
- $('#ver').textContent=previa?'Voltar à minha visão':'Ver como o Dudu vê';tudo()}
-const todasP=()=>S.pend.map(p=>Object.assign({c:'pendencias'},p)).concat(dono?S.pint.map(p=>Object.assign({c:'pendint',int:1},p)):[]);
+const S={itens:[],pend:[],notas:[],plantas:[],docs:[],ideias:[],duvidas:[]};let db=null,atual=null,filtro='Todos',dono=false,real=false,previa=false,modo=null;
+function aplicar(){dono=real&&!previa;document.body.classList.toggle('dono',dono);document.body.classList.toggle('real',real);tudo()}
+const todasP=()=>S.pend.map(p=>Object.assign({c:'pendencias'},p));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>typeof v==='number'&&isFinite(v)?v:null;
 const brl=v=>num(v)==null?'a definir':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:v>=1000?0:2,maximumFractionDigits:v>=1000?0:2});
@@ -310,7 +288,6 @@ function visao(){
  $('#kRef').textContent=brl(ref);$('#kNeg').textContent=negs.length?brl(neg):'R$ 0';
  $('#kDif').textContent=negs.length?brl(refNeg-neg):'R$ 0';
  $('#kFec').textContent=it.filter(x=>x.status==='fechado').length+' de '+it.length;
- const com=Object.values(S.neg).filter(n=>num(n.comissao)!=null);$('#kCom').textContent=com.length?brl(com.reduce((a,n)=>a+n.comissao,0)):'R$ 0';
  const pos=d=>((dia(d)-INI)/864e5)/SPAN*100,hp=((h-INI)/864e5)/SPAN*100;
  const mark=hp>=0&&hp<=100?`<i class="hoje" style="left:${hp}%" title="Hoje"></i>`:'';
  $('#tl').innerHTML=FASES.map(x=>`<div class="r"><span>${esc(x[0])}, ${dmy(x[1])}${x[1]!==x[2]?' a '+dmy(x[2]):''}</span><div class="bar"><i class="seg${x[3]?' m':''}" style="left:${pos(x[1])}%;width:${Math.max(((dia(x[2])-dia(x[1]))/864e5+1)/SPAN*100,1.2)}%"></i>${mark}</div></div>`).join('');
@@ -326,7 +303,7 @@ function fornecedores(){
  if(q)l=l.filter(x=>[x.nome,x.cat,x.fornecedor,x.incluido].join(' ').toLowerCase().includes(q));
  if(filtro==='Sem referência')l=l.filter(x=>num(x.ref)==null);
  else if(filtro!=='Todos')l=l.filter(x=>stTxt(x.status)===filtro);
- $('#resumoF').textContent=l.length+' itens. '+(dono?'Toque em um item para ver o que está incluído e lançar teto e valor negociado.':'Toque em um item para ver o que está incluído e a situação da contratação.');
+ $('#resumoF').textContent=l.length+' itens. '+'Toque em um item para ver o que está incluído e a situação da contratação.';
  const m=dono?(modo||'cards'):'plan';
  document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modo===m)));
  $('#cards').hidden=m!=='cards';$('#plan').hidden=m!=='plan';
@@ -362,39 +339,32 @@ function abrir(id){
  $('#dInc').textContent=x.incluido?'Incluído: '+x.incluido:'';
  $('#dFonte').textContent=x.fonte?'Fonte: '+x.fonte:'Sem fonte de referência.';
  $('#dObs').textContent=x.obs?'Atenção: '+x.obs:'';
- const n=S.neg[id]||{},br=v=>num(v)!=null?v.toLocaleString('pt-BR'):'';
+ const br=v=>num(v)!=null?v.toLocaleString('pt-BR'):'';
  $('#fNeg').value=br(x.negociado);
  $('#fForn').value=x.fornecedor||'';$('#fNotas').value=x.notas||'';$('#fSt').value=x.status||'a negociar';
- $('#fTeto').value=br(n.teto);$('#fCom').value=br(n.comissao);$('#fInt').value=n.notasInt||'';
  ['#fSt','#fForn','#fNeg','#fNotas'].forEach(s=>{$(s).disabled=!dono});
  $('#dlg').showModal();
-}
-async function salvarItem(){
- if(!db||!atual||!dono)return;const b=$('#dS');b.disabled=true;
- const pub={negociado:parseBR($('#fNeg').value),fornecedor:$('#fForn').value.trim(),notas:$('#fNotas').value.trim(),status:$('#fSt').value};
- const priv={teto:parseBR($('#fTeto').value),comissao:parseBR($('#fCom').value),notasInt:$('#fInt').value.trim()};
- try{await db.doc('itens/'+atual).update(pub);await db.doc('negociacao/'+atual).set(priv);$('#dlg').close();toast('Salvo')}catch(e){toast('Não foi possível salvar')}finally{b.disabled=false}
 }
 
 const ordP=(a,b)=>(a.prazo||'9999').localeCompare(b.prazo||'9999');
 function pHTML(p){const late=!p.feito&&p.prazo&&dia(p.prazo)<hoje();
- return `<div class="p${p.feito?' done':''}${late?' late':''}${p.int?' int':''}"><input type="checkbox" data-p="${esc(p.id)}" data-c="${esc(p.c)}" ${p.feito?'checked':''} ${dono?'':'disabled'} aria-label="Concluída"><div><div class="t">${esc(p.texto)}</div><div class="m">${p.int?'<span class="tag">Só você vê</span> ':''}${esc(p.resp||'Sem responsável')}, <b>${late?'atrasada desde '+dmy(p.prazo):dmy(p.prazo)}</b></div></div>${dono?`<button class="x" data-del="${esc(p.id)}" data-c="${esc(p.c)}" aria-label="Apagar pendência">Apagar</button>`:'<span></span>'}</div>`}
+ return `<div class="p${p.feito?' done':''}${late?' late':''}${p.int?' int':''}"><input type="checkbox" data-p="${esc(p.id)}" data-c="${esc(p.c)}" ${p.feito?'checked':''} ${dono?'':'disabled'} aria-label="Concluída"><div><div class="t">${esc(p.texto)}</div><div class="m">${esc(p.resp||'Sem responsável')}, <b>${late?'atrasada desde '+dmy(p.prazo):dmy(p.prazo)}</b></div></div>${dono?`<button class="x" data-del="${esc(p.id)}" data-c="${esc(p.c)}" aria-label="Apagar pendência">Apagar</button>`:'<span></span>'}</div>`}
 function pendencias(){
  const all=todasP(),ab=all.filter(p=>!p.feito).sort(ordP),co=all.filter(p=>p.feito).sort((a,b)=>(b.concluida||'').localeCompare(a.concluida||''));
  $('#pa').innerHTML=ab.length?ab.map(pHTML).join(''):'<p class="muted">Nenhuma pendência em aberto.</p>';
  $('#pc').innerHTML=co.length?co.map(pHTML).join(''):'<p class="muted">Nada concluído ainda.</p>';
 }
 function diario(){
- const l=S.notas.concat(dono?S.intn.map(n=>Object.assign({int:1},n)):[]).sort((a,b)=>(b.em||'').localeCompare(a.em||''));
- $('#nl').innerHTML=l.length?l.map(n=>`<div class="n${n.int?' int':''}"><div class="m">${n.int?'<span class="tag">Só você vê</span> ':''}${esc(n.assunto||'')},${esc(new Date(n.em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</div><p>${esc(n.texto)}</p></div>`).join(''):'<p class="muted">Nenhum registro ainda.</p>';
+ const l=S.notas.slice().sort((a,b)=>(b.em||'').localeCompare(a.em||''));
+ $('#nl').innerHTML=l.length?l.map(n=>`<div class="n${n.int?' int':''}"><div class="m">${esc(n.assunto||'')},${esc(new Date(n.em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}</div><p>${esc(n.texto)}</p></div>`).join(''):'<p class="muted">Nenhum registro ainda.</p>';
 }
 function materiais(){
  const pl=S.plantas.slice().sort((a,b)=>(a.ordem||99)-(b.ordem||99));
  $('#gal').innerHTML=pl.length?pl.map(p=>/^[\w.\-\/]+\.(png|jpg|webp)$/.test(p.arquivo||'')?`<button class="pl2" data-z="${esc(p.arquivo)}" data-t="${esc(p.titulo)}"><img src="${esc(p.arquivo)}" alt="${esc(p.titulo)}" loading="lazy"><div><b>${esc(p.titulo)}</b><span>${esc(p.descricao||'')}${p.atualizada?' Atualizada em '+esc(p.atualizada)+'.':''}</span></div></button>`:'').join(''):'<p class="muted">Nenhuma planta de sugestão ainda.</p>';
  const q=norm($('#dbusca').value.trim());
- const todos=S.docs.concat(dono?S.docsint.map(d=>Object.assign({int:1},d)):[]).sort((a,b)=>(b.em||'').localeCompare(a.em||''));
+ const todos=S.docs.slice().sort((a,b)=>(b.em||'').localeCompare(a.em||''));
  const ds=q?todos.filter(d=>norm([d.titulo,d.tipo,d.descricao].join(' ')).includes(q)):todos;
- $('#docs').innerHTML=ds.length?ds.map(d=>{const ok=/^https:\/\//.test(d.url||'');return `<div class="doc${d.int?' int':''}">${ok?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.titulo)}</a>`:`<b>${esc(d.titulo)}</b>`}<span class="k">${d.int?'<span class="tag">Só você vê</span> ':''}${esc(d.tipo||'')}${dono?`<button class="fix" data-fix="${d.int?'docsint':'docs'}/${esc(d.id)}" aria-pressed="${d.fixado?'true':'false'}">${d.fixado?'No acesso rápido':'Fixar'}</button>`:''}</span><span class="m">${esc(d.descricao||'')}${d.em?' · '+esc(new Date(d.em).toLocaleDateString('pt-BR')):''}</span></div>`}).join(''):'<p class="muted">Nenhum documento ainda.</p>';
+ $('#docs').innerHTML=ds.length?ds.map(d=>{const ok=/^https:\/\//.test(d.url||'');return `<div class="doc${d.int?' int':''}">${ok?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.titulo)}</a>`:`<b>${esc(d.titulo)}</b>`}<span class="k">${esc(d.tipo||'')}${dono?`<button class="fix" data-fix="docs/${esc(d.id)}" aria-pressed="${d.fixado?'true':'false'}">${d.fixado?'No acesso rápido':'Fixar'}</button>`:''}</span><span class="m">${esc(d.descricao||'')}${d.em?' · '+esc(new Date(d.em).toLocaleDateString('pt-BR')):''}</span></div>`}).join(''):'<p class="muted">Nenhum documento ainda.</p>';
 }
 const ST_ID={'em debate':['Em debate',''],'escolhida':['Escolhida','fe'],'descartada':['Descartada','']};
 function ideias(){
@@ -411,9 +381,9 @@ function ideias(){
 }
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function acesso(){
- const fx=S.docs.concat(dono?S.docsint.map(d=>Object.assign({int:1},d)):[]).filter(d=>d.fixado&&/^https:\/\//.test(d.url||'')).sort((a,b)=>(a.fixOrdem||99)-(b.fixOrdem||99)||(b.em||'').localeCompare(a.em||''));
+ const fx=S.docs.slice().filter(d=>d.fixado&&/^https:\/\//.test(d.url||'')).sort((a,b)=>(a.fixOrdem||99)-(b.fixOrdem||99)||(b.em||'').localeCompare(a.em||''));
  const deb=S.ideias.filter(x=>(x.status||'em debate')==='em debate').length,dva=S.duvidas.filter(d=>d.status!=='respondida').length;
- const h=fx.map(d=>`<a class="${d.int?'int':''}" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.titulo)}<span class="k">${d.int?'Só você vê · ':''}${esc(d.tipo||'')}</span></a>`).join('')+(deb?`<a class="idx" href="#ideias">Ideias em debate<span class="k">${deb} ${deb>1?'caminhos esperando decisão':'caminho esperando decisão'}</span></a>`:'')+(dva?`<a class="idx" href="#pendencias">Dúvidas para a arquiteta<span class="k">${dva} em aberto</span></a>`:'');
+ const h=fx.map(d=>`<a class="${d.int?'int':''}" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.titulo)}<span class="k">${esc(d.tipo||'')}</span></a>`).join('')+(deb?`<a class="idx" href="#ideias">Ideias em debate<span class="k">${deb} ${deb>1?'caminhos esperando decisão':'caminho esperando decisão'}</span></a>`:'')+(dva?`<a class="idx" href="#pendencias">Dúvidas para a arquiteta<span class="k">${dva} em aberto</span></a>`:'');
  $('#ar').innerHTML=h;$('#arBox').hidden=!h;
 }
 function duvidas(){
@@ -448,10 +418,8 @@ $("#idl").addEventListener('click',async e=>{const z=e.target.closest('[data-z]'
  const b=e.target.closest('[data-ideia]');if(!b||!db||!dono)return;
  try{await db.doc('ideias/'+b.dataset.ideia).update({status:b.dataset.s,decidida:b.dataset.s==='em debate'?'':new Date().toISOString()});toast('Salvo')}catch(_){toast('Não foi possível salvar')}});
 document.querySelectorAll('[data-modo]').forEach(b=>b.addEventListener('click',()=>{modo=b.dataset.modo;fornecedores()}));
-$('#ver').addEventListener('click',()=>{previa=!previa;aplicar();toast(previa?'Visão do Dudu: sem teto, comissões e registros internos':'De volta à sua visão')});
 $('#dX').addEventListener('click',()=>$('#dlg').close());
-$('#dS').addEventListener('click',salvarItem);
-const COLS=['pendencias','pendint'];
+const COLS=['pendencias'];
 document.addEventListener('change',async e=>{const d=e.target.dataset||{},id=d.p,c=d.c;if(!id||!db||!dono||!COLS.includes(c))return;
  const feito=e.target.checked;try{await db.doc(c+'/'+id).update({feito,concluida:feito?new Date().toISOString():''});desfazer(c,id,feito)}catch(_){toast('Não foi possível salvar')}});
 // barra de desfazer: cada marcação fica 8 segundos com a opção de voltar
@@ -463,12 +431,6 @@ document.addEventListener('click',async e=>{const d=e.target.dataset||{},id=d.de
  if(d.ok!=='1'){d.ok='1';e.target.textContent='Confirmar';setTimeout(()=>{d.ok='';e.target.textContent='Apagar'},3000);return}
  try{await db.doc(c+'/'+id).delete();toast('Apagada')}catch(_){toast('Não foi possível apagar')}});
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
-$('#pf').addEventListener('submit',async e=>{e.preventDefault();if(!db||!dono)return;const t=$('#pt').value.trim();if(!t)return;
- const c=$('#pPriv').checked?'pendint':'pendencias';
- try{await db.doc(c+'/'+uid()).set({texto:t,resp:$('#pr').value,prazo:$('#pp').value||'',feito:false,concluida:'',em:new Date().toISOString()});$('#pt').value='';$('#pp').value='';$('#pPriv').checked=false;toast('Pendência lançada')}catch(_){toast('Não foi possível salvar')}});
-$('#nf').addEventListener('submit',async e=>{e.preventDefault();if(!db||!dono)return;const t=$('#nt').value.trim();if(!t)return;
- const c=$('#nPriv').checked?'internas':'notas';
- try{await db.doc(c+'/'+uid()).set({texto:t,assunto:$('#ng').value,em:new Date().toISOString()});$('#nt').value='';$('#nPriv').checked=false;toast('Registrado')}catch(_){toast('Não foi possível salvar')}});
 
 tudo();
 (async()=>{try{const r=await fetch('dados.json',{cache:'no-store'});const D=await r.json();
