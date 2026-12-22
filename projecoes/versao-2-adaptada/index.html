@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arena, versão 2 adaptada</title>
+<title>Arena Verão da Orla, projeção 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@ body{display:block}
 .info{left:12px;right:12px;width:auto;top:auto;bottom:12px;padding:10px 12px}
 .hint{display:none}
 }
-.bu{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.25);width:min(340px,92%)}.bu button{font:600 16px/1 Barlow,system-ui,sans-serif;border:1px solid #c9d3d8;background:#fff;color:#14212b;border-radius:8px;padding:12px 8px;min-height:44px;cursor:pointer;text-align:center!important}.bu button[aria-pressed=true]{background:#0b3a53;color:#fff}.bu p{grid-column:1/-1;margin:2px 4px;font-size:13px;line-height:1.3;color:#3d4a53}.emb .bu{display:none}.nav3{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}.nav3 a{color:#fff;font:600 14px/1 Barlow,system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:10px 12px}.nav3 a[aria-current]{background:#fff;color:#0b3a53}header .cred{margin-left:0;width:100%;order:9;font-size:13px;opacity:.85}
+.nav3{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}.nav3 a{color:#fff;font:600 14px/1 Barlow,system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:10px 12px}.nav3 a[aria-current]{background:#fff;color:#0b3a53}header .cred{margin-left:0;width:100%;order:9;font-size:13px;opacity:.85}
 .emb header,.emb .panel,.emb .info,.emb .hint{display:none!important}.emb,.emb body{height:100%}.emb body{display:block}.emb .main{position:absolute;inset:0}.emb .stage{position:absolute;inset:0;height:100%;min-height:0}.emb .lb:not(.z):not(.m){display:none}.emb .lb{font-size:12px}
 @media(max-width:500px){.emb .lb.z{display:none}}
 @media(max-width:760px){.lb{font-size:11px!important;padding:1px 5px}.lb:not(.z):not(.m):not(.cota){display:none}.nav3{margin:6px 0 0;width:100%}.nav3 a{flex:1;text-align:center;padding:12px 6px}}
@@ -71,9 +71,8 @@ body{display:block}
 <script>if(/[?&]comparar/.test(location.search))document.documentElement.classList.add('emb')</script>
 
 <header>
-<h1>Versão 2, adaptada</h1>
+<h1>Arena Verão da Orla</h1>
 <p>69 × 50 m, 3.450 m²</p>
-<nav class="nav3" aria-label="Projeções"><a href="../versao-1-completa/">Versão 1</a><a href="../versao-2-adaptada/" aria-current="page">Versão 2</a><a href="../comparar/">Lado a lado</a></nav>
 <p class="cred">Projeção desenvolvida pela Prompsys</p>
 </header>
 <div class="main">
@@ -81,18 +80,18 @@ body{display:block}
 <div id="load">Carregando o modelo 3D…</div>
 <canvas id="c" aria-label="Modelo 3D da arena"></canvas>
 <div id="labels"></div>
-<div class="info" id="info" aria-live="polite"><b>Versão 2, adaptada</b><span>A área vermelha é a parte da versão 1 que deixa de ser usada. Toque em um elemento para ver nome e medidas.</span></div>
+<div class="info" id="info" aria-live="polite"><b>Arena Verão da Orla</b><span>Toque em um elemento para ver nome e medidas.</span></div>
 <div class="hint">Arraste para girar, role para aproximar, botão direito para deslocar</div>
 </div>
 <aside class="panel">
 <div class="views" style="grid-template-columns:1fr"><button id="btMed" aria-pressed="true">Medidas ligadas</button><button id="btMar" aria-pressed="false">Lado da praia aberto (7 a 24/01)</button></div>
 <h2>O que fica em cada tenda</h2>
-<table class="lug"><thead><tr><th>Área</th><th>Vai para</th><th>V1</th><th>V2</th></tr></thead><tbody>
-<tr><td>Concierge (4 m) e Centauro (5 m)</td><td>T01 e T02</td><td></td><td><strong>9 m</strong></td></tr>
-<tr><td>3 balcões de 3 m e bar de 5 m</td><td>T02 e T03</td><td></td><td><strong>14 m</strong></td></tr>
-<tr><td>Cabine de DJ Corona</td><td>T04</td><td></td><td><strong>8 m</strong></td></tr>
-<tr><td>Área VIP com bar de 5 m</td><td>T05 e T06</td><td>128 m²</td><td><strong>128 m²</strong></td></tr>
-<tr><td>Apoio, refeição e depósito, fechado</td><td>T07</td><td>64 m²</td><td><strong>64 m²</strong></td></tr>
+<table class="lug"><thead><tr><th>Área</th><th>Tenda</th><th>Tamanho</th></tr></thead><tbody>
+<tr><td>Concierge (4 m) e Centauro (5 m)</td><td>T01 e T02</td><td><strong>9 m</strong></td></tr>
+<tr><td>3 balcões de 3 m e bar de 5 m</td><td>T02 e T03</td><td><strong>14 m</strong></td></tr>
+<tr><td>Cabine de DJ Corona</td><td>T04</td><td><strong>8 m</strong></td></tr>
+<tr><td>Área VIP com bar de 5 m</td><td>T05 e T06</td><td><strong>128 m²</strong></td></tr>
+<tr><td>Apoio, refeição e depósito, fechado</td><td>T07</td><td><strong>64 m²</strong></td></tr>
 </tbody></table>
 <h2>Pontos de vista</h2>
 <div class="views">
@@ -114,7 +113,7 @@ body{display:block}
 <div id="layers"></div>
 
 
-<p class="note" style="margin-top:10px">Estudo adaptado a partir da versão 1; medidas a confirmar com a arquiteta. São 6 quadras: 3 de cada lado. Palco 360 de 6 × 6 m, sem LED e com 4 testeiras, no centro da arena e no meio da sombra de 20 × 12 m, a cerca de 6 m de altura. De 7 a 24/01 o lado da praia fica aberto; em 31/01 e 02/02 fecha.  Sol calculado para 15 de janeiro em Patamares, horário de Brasília.</p>
+<p class="note" style="margin-top:10px">Desenho de 22/12/2026; medidas a confirmar com a arquiteta. São 6 quadras: 3 de cada lado. Palco 360 de 6 × 6 m, sem LED e com 4 testeiras, no centro da arena e no meio da sombra de 20 × 12 m, a cerca de 6 m de altura. De 7 a 24/01 o lado da praia fica aberto; em 31/01 e 02/02 fecha.  Sol calculado para 15 de janeiro em Patamares, horário de Brasília.</p>
 </aside>
 </div>
 
@@ -325,16 +324,16 @@ const semUso=0
 const iPW={n:'Placa de fechamento dos banheiros',d:'Altura 2 m',a:'Conforme a prancha de placas e grades'};
 const iPS={n:'Placa da área de serviço',d:'Altura 2 m, com duas passagens de 2 m',a:'Conforme a prancha de placas e grades'};
 const iAB={n:'Grade de publicidade',d:'Altura 1 m, contornando o bloco de quadras',a:'Conforme a prancha de placas e grades'};
-const cercaU=new THREE.Group(),cercaPub=new THREE.Group(),semU=new THREE.Group();G.cerca.add(cercaU,cercaPub,semU);semU.visible=false;{const iLo={n:'Placa de publicidade em lona',d:'2,20 × 1 m, em estrutura de metalon: 4 em cada lateral e 3 em cada fundo de quadra, 84 no total',a:'Quantidade do projeto original, nesta opção por conta do apoio'},lo=M('#e0322a',{roughness:.95}),me=M('#2b3036',{metalness:.5,roughness:.45});let np=0;const pl=(x1,z1,x2,z2)=>{np++;wall(semU,x1,z1,x2,z2,1,.05,lo,iLo);[[x1,z1],[x2,z2]].forEach(([x,z])=>box(semU,x-.03,z-.03,.06,.06,1.04,0,iLo,0,me));};[[5,27,8],[42,64,45]].forEach(([b0,b1,cx])=>[11,25,39].forEach(z0=>{[-1,0,1].forEach(k=>{const a=z0+4+k*3-1.1;pl(b0,a,b0,a+2.2);pl(b1,a,b1,a+2.2);});[-1.5,-.5,.5,1.5].forEach(k=>{const a=cx+8+k*3-1.1;pl(a,z0-1.5,a+2.2,z0-1.5);pl(a,z0+9.5,a+2.2,z0+9.5);});}));if(np!==84)throw new Error('placas '+np);}[[0,0,69,0],[69,0,69,50],[0,0,0,27.45],[0,30.45,0,50]].forEach(s=>wall(semU,...s,.08,.4,M('#7d8b94'),{n:'Fechamento em U',d:'Nesta opção, fica por conta do apoio'},true));PL(cercaU,[[0,0,69,0],[69,0,69,50]]);
+PL(cercaPG,[[0,0,69,0],[69,0,69,50]]);
 /* banheiros fora da areia, na calçada (11/12); corredor fechado com placa a partir da passagem da arena; posição a confirmar */
 /* 17/12: banheiros vão para a calçada em ponto a marcar */
 /* 12/12: sem a segunda parede alta nos fundos (a área de serviço deixou de existir); fica só a placa externa delimitando o evento */
 /* 12/12: os dois corredores de 5 m entre os blocos de quadras ficam abertos para a praia */
-GR(cercaU,[[0,0,0,27.45],[0,30.45,0,50]]);GR(cercaPG,[[39.2,.2,39.2,8.2],[39.2,8.2,46.5,8.2],[47.5,8.2,54.9,8.2]]);
+GR(cercaPG,[[0,0,0,27.45],[0,30.45,0,50],[39.2,.2,39.2,8.2],[39.2,8.2,46.5,8.2],[47.5,8.2,54.9,8.2]]);
 const cercaMar=new THREE.Group();G.cerca.add(cercaMar);cercaMar.visible=false;GR(cercaMar,[[0,50,32.05,50],[36.95,50,69,50]]);
 /* publicidade por quadra (11/12): 3 placas em cada fundo e 4 em cada lateral */
 const iPub={n:'Disciplinador com capa de publicidade',d:'Grade metálica de 1 m com capa de tecido: 2 em cada fundo e 2 em cada lateral de quadra',a:'Contagem pedida em 19/12; posição de cada placa ilustrativa'};
-const PUBL=[],JA={};const panel=(x1,z1,x2,z2)=>{const id=[x1,z1].map(v=>v.toFixed(2)).join();if(JA[id])return;JA[id]=1;PUBL.push([x1,z1,x2,z2]);capa(cercaPub,x1,z1,x2,z2,iPub);};
+const PUBL=[],JA={};const panel=(x1,z1,x2,z2)=>{const id=[x1,z1].map(v=>v.toFixed(2)).join();if(JA[id])return;JA[id]=1;PUBL.push([x1,z1,x2,z2]);capa(cercaPG,x1,z1,x2,z2,iPub);};
 function capa(g,x1,z1,x2,z2,inf){if(!capa.m){capa.m=new THREE.MeshStandardMaterial({color:'#e0322a',roughness:.95});capa.g={};}
 const w=+(Math.hypot(x2-x1,z2-z1)-.1).toFixed(2);if(!capa.g[w]){const G3=new THREE.BoxGeometry(w,.82,.07,28,8,1),p=G3.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),v=(.41-y)/.82;p.setZ(i,p.getZ(i)+(.006+.02*v)*Math.sin(x*9.5+1.3)+.008*v*Math.sin(x*23+y*7));p.setY(i,y+(y<-.4?.018*Math.sin(x*6.3):0));}G3.computeVertexNormals();capa.g[w]=G3;}
 const m=new THREE.Mesh(capa.g[w],capa.m);m.position.set(X((x1+x2)/2),.65,Z((z1+z2)/2));m.rotation.y=-Math.atan2(z2-z1,x2-x1);g.add(tag(m,inf));}
@@ -345,8 +344,8 @@ const zc=z0+4,xc=cx+8;
 
 
 
-disciplinador(cercaPub,PUBL);
-[[0,27.45],[30.45,50]].forEach(([a,b])=>{const n=Math.round((b-a)/2),w=(b-a)/n;for(let i=0;i<n;i++)capa(cercaU,0,a+w*i,0,a+w*(i+1),{n:'Disciplinador com capa',d:'Lateral da entrada: 24 grades com capa',a:'Cor lisa; arte a definir'});});
+disciplinador(cercaPG,PUBL);
+[[0,27.45],[30.45,50]].forEach(([a,b])=>{const n=Math.round((b-a)/2),w=(b-a)/n;for(let i=0;i<n;i++)capa(cercaPG,0,a+w*i,0,a+w*(i+1),{n:'Disciplinador com capa',d:'Lateral da entrada: 24 grades com capa',a:'Cor lisa; arte a definir'});});
 /* Pista Centauro: traçado da prancha PISTA CENTAURO, faixa de 1,20 m com quatro raias */
 const pc=document.createElement('canvas');pc.width=64;pc.height=4;const pxc=pc.getContext('2d');
 pxc.fillStyle='#e8562a';pxc.fillRect(0,0,64,4);pxc.fillStyle='#fff4ec';[0,15,31,47,62].forEach(x=>pxc.fillRect(x,0,2,4));
@@ -515,7 +514,7 @@ luz(35,2.9,6.6,35,1.8,bz,'#ffe2b0',.5,8,false);
 luz(35,2.95,4,35,0,12,'#ffb020',1.1,14,false);}
 function luzes(){const on=LUZ.on;LUZ.dj.forEach(([sp,c])=>{sp.intensity=on?(sp.angle>1?.8:(sp.angle>.4?2.4:2)):0;});LUZ.djFx.forEach(m=>m.visible=on);LUZ.djPainel.emissiveIntensity=on?.55:0;LUZ.sp.forEach(s=>{s.color.copy(LUZ.cor);s.intensity=on?2.4:0;});LUZ.chao.forEach(s=>s.intensity=on?2.1:0);LUZ.chaoFx.forEach(m=>m.visible=on);LUZ.lente.forEach(m=>m.material.color.set(on?LUZ.cor:new THREE.Color(0x222222)));LUZ.feixe.forEach(m=>{m.visible=on;m.material.color.copy(LUZ.cor);});voalM.emissive.copy(LUZ.cor);voalM.emissiveIntensity=on?.42:0;fab.emissive.set('#ff9a3c');fab.emissiveIntensity=on?.32:0;}
 $('#btMar').addEventListener('click',()=>{const f=!cercaMar.visible;cercaMar.visible=f;$('#btMar').setAttribute('aria-pressed',String(f));$('#btMar').textContent=f?'Lado da praia fechado (31/01 e 02/02)':'Lado da praia aberto (7 a 24/01)';});
-const btU=document.createElement('div');btU.className='bu';btU.innerHTML='<button data-u="1">Com o U</button><button data-u="0">Sem o U</button><p></p>';stage.appendChild(btU);function comU(v){cercaU.visible=cercaPub.visible=v;semU.visible=!v;const cota=o=>Math.abs(o.x-X(22.6))<.6&&o.z>Z(18.9)&&o.z<Z(25.1);G.medidas.children.forEach(o=>{if(cota(o.position))o.visible=v;});LB.forEach(l=>{if(l.layer==='medidas'&&cota(l.p))l.p.y=v?.15:-9999;});btU.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.u==='1')===v)));btU.querySelector('p').textContent=v?'Com o fechamento dos fundos, da lateral e da entrada, e a publicidade nas quadras.':'Com o apoio: 84 placas de publicidade, como no projeto original. A linha cinza mostra o fechamento, também por conta do apoio.';}btU.addEventListener('click',e=>{if(e.target.dataset.u)comU(e.target.dataset.u==='1');});addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&'u' in e.data)comU(e.data.u);});comU(!/[?&]sem-u/.test(location.search));
+G.sai.visible=false;{const c=$('#ly-sai');c.checked=false;c.closest('label').remove();}
 function noite(on){LUZ.on=on;luzes();$('#btNoite').setAttribute('aria-pressed',String(on));}
 V.noite=[[-52,13,30],[-15.5,4,4]];V.noiteDentro=[[-20.8,1.6,-5.2],[-9.5,6.4,-1.5]];
 $('#btNoiteDentro').addEventListener('click',()=>{if(!LUZ.on){$('#sol').value=19.5;setSol(19.5);noite(true);}ctl.maxPolarAngle=Math.PI*.93;go('noiteDentro');});
