@@ -378,9 +378,9 @@ box(gC,.1,.12,6,.05,3,0,iC,0,lon);
 const C=G.comercial;
 box(C,.1,13.8,2.2,5,.12,'#f6b800',{n:'Piso do back drop',d:'5 × 2,2 m, do lado de dentro',a:'Para antes da pista'});
 box(C,-.1,13.8,.2,5,3,'#f6b800',{n:'Back drop',d:'5 m de largura × 3 m de altura, face dupla: uma para dentro e outra para fora. Fica na linha da cerca e fecha esse trecho',a:'Altura estimada'});
-const iPo={n:'Testeira da entrada, em aro',d:'Lona de 3,80 × 1,20 m, face dupla, entre os postes do aro de metalon de 4 × 4,20 m. Passagem livre de 3 m de altura',a:'Altura estimada'};
-[27.1,31].forEach(z=>box(C,-.7,z,.1,.1,4.2,'#30363c',iPo));box(C,-.7,27.1,.1,4,.1,'#30363c',iPo,4.1);
-box(C,-.75,27.2,.2,3.8,1.2,'#ff4b1f',iPo,3);
+const iPo={n:'Testeira da entrada',d:'Lona de 3,80 × 1,20 m, face dupla, em aro de metalon, entre dois postes de eucalipto de 4,20 m. Passagem livre de 3 m de altura',a:'Altura estimada'};
+[27.1,31.1].forEach(z=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.09,.1,4.2,14),M('#a9744a'));p.position.set(X(-.65),2.1,Z(z));C.add(tag(p,iPo));});[3,4.15].forEach(y=>box(C,-.73,27.2,.16,3.8,.05,'#30363c',iPo,y));
+box(C,-.7,27.2,.1,3.8,1.2,'#ff4b1f',iPo,3);
 
 /* serviços e apoio */
 const V2=G.servicos;
