@@ -327,15 +327,15 @@ const iAB={n:'Grade de publicidade',d:'Altura 1 m, contornando o bloco de quadra
 const cercaU=new THREE.Group(),cercaPub=new THREE.Group(),salt=new THREE.Group();G.cerca.add(cercaU,cercaPub,salt);
 {const me=M('#2b3036',{metalness:.5,roughness:.45}),claro=M('#ece6d8',{roughness:.95}),verm=M('#e0322a',{roughness:.95});let np=0;
 const lona=(x1,z1,x2,z2,h,mt,inf,passo)=>{wall(salt,x1,z1,x2,z2,h,.05,mt,inf);const L=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Math.round(L/passo));for(let k=0;k<=n;k++)box(salt,x1+(x2-x1)*k/n-.035,z1+(z2-z1)*k/n-.035,.07,.07,h+.03,0,inf,0,me);};
-const iF={n:'Fechamento em lona',d:'Em estrutura de metalon: 69 m nos fundos, com 3 m de altura, e 50 m na lateral, com 2,50 m',a:'Com a Saltur; arte a definir'},iE={n:'Fechamento da entrada em lona',d:'1 m de altura, em estrutura de metalon: 47 m',a:'Com a Saltur; arte a definir'},iL={n:'Placa de publicidade em lona',d:'2,20 × 1 m, em estrutura de metalon: 4 em cada fileira lateral e 3 em cada fundo de quadra, a 3 m das linhas, 68 no total',a:'Com a Saltur; arte a definir'};
-lona(0,0,69,0,3,claro,iF,3);lona(69,0,69,50,2.5,claro,iF,3);lona(0,0,0,27.45,1,verm,iE,2.5);lona(0,30.45,0,50,1,verm,iE,2.5);{const iM={n:'Fechamento do lado da praia em lona',d:'1 m de altura acima da areia, em estrutura de metalon: 64 m, com uma saída de 4,9 m',a:'Com a Saltur; arte a definir'};lona(0,50,32.05,50,1,verm,iM,2.5);lona(36.95,50,69,50,1,verm,iM,2.5);}
+const iF={n:'Fechamento em lona',d:'Em estrutura de metalon: 69 m nos fundos, com 3 m de altura, e 50 m na lateral, com 2,50 m',a:'Com a Saltur; arte a definir'},iE={n:'Fechamento da entrada em lona',d:'1 m de altura, em estrutura de metalon: 42 m',a:'Com a Saltur; arte a definir'},iL={n:'Placa de publicidade em lona',d:'2,20 × 1 m, em estrutura de metalon: 4 em cada fileira lateral e 3 em cada fundo de quadra, a 3 m das linhas, 68 no total',a:'Com a Saltur; arte a definir'};
+lona(0,0,69,0,3,claro,iF,3);lona(69,0,69,50,2.5,claro,iF,3);lona(0,0,0,13.8,1,verm,iE,2.5);lona(0,18.8,0,27.45,1,verm,iE,2.5);lona(0,30.45,0,50,1,verm,iE,2.5);{const iM={n:'Fechamento do lado da praia em lona',d:'1 m de altura acima da areia, em estrutura de metalon: 64 m, com uma saída de 4,9 m',a:'Com a Saltur; arte a definir'};lona(0,50,32.05,50,1,verm,iM,2.5);lona(36.95,50,69,50,1,verm,iM,2.5);}
 [[5,27,8],[42,64,45]].forEach(([b0,b1,cx])=>[11,25,39].forEach(z0=>{[-1,0,1].forEach(k=>{const a=z0+4+k*3-1.1;[b0,b1].forEach(b=>{np++;lona(b,a,b,a+2.2,1,verm,iL,2.2);});});[-1.5,-.5,.5,1.5].forEach(k=>{const a=cx+8+k*3-1.1;[z0-3,z0+11].forEach(z=>{if(z===z0+11&&z0<39)return;np++;lona(a,z,a+2.2,z,1,verm,iL,2.2);});});}));if(np!==68)throw new Error('placas '+np);}
 PL(cercaU,[[0,0,69,0],[69,0,69,50]]);
 /* banheiros fora da areia, na calçada (11/12); corredor fechado com placa a partir da passagem da arena; posição a confirmar */
 /* 17/12: banheiros vão para a calçada em ponto a marcar */
 /* 12/12: sem a segunda parede alta nos fundos (a área de serviço deixou de existir); fica só a placa externa delimitando o evento */
 /* 12/12: os dois corredores de 5 m entre os blocos de quadras ficam abertos para a praia */
-GR(cercaU,[[0,0,0,27.45],[0,30.45,0,50]]);GR(cercaPG,[[39.2,.2,39.2,7.9],[39.2,7.9,46.5,7.9],[47.5,7.9,54.9,7.9]]);
+GR(cercaU,[[0,0,0,13.8],[0,18.8,0,27.45],[0,30.45,0,50]]);GR(cercaPG,[[39.2,.2,39.2,7.9],[39.2,7.9,46.5,7.9],[47.5,7.9,54.9,7.9]]);
 const cercaMar=new THREE.Group();G.cerca.add(cercaMar);cercaMar.visible=false;GR(cercaMar,[[0,50,32.05,50],[36.95,50,69,50]]);
 /* publicidade por quadra (11/12): 3 placas em cada fundo e 4 em cada lateral */
 const iPub={n:'Disciplinador com capa de publicidade',d:'Grade metálica de 1 m com capa de tecido: 2 em cada fundo e 2 em cada lateral de quadra',a:'Contagem pedida em 19/12; posição de cada placa ilustrativa'};
@@ -351,7 +351,7 @@ const zc=z0+4,xc=cx+8;
 
 
 disciplinador(cercaPub,PUBL);
-[[0,27.45],[30.45,50]].forEach(([a,b])=>{const n=Math.round((b-a)/2),w=(b-a)/n;for(let i=0;i<n;i++)capa(cercaU,0,a+w*i,0,a+w*(i+1),{n:'Disciplinador com capa',d:'Lateral da entrada: 24 grades com capa',a:'Cor lisa; arte a definir'});});
+[[0,13.8],[18.8,27.45],[30.45,50]].forEach(([a,b])=>{const n=Math.round((b-a)/2),w=(b-a)/n;for(let i=0;i<n;i++)capa(cercaU,0,a+w*i,0,a+w*(i+1),{n:'Disciplinador com capa',d:'Lateral da entrada: 21 grades com capa',a:'Cor lisa; arte a definir'});});
 /* Pista Centauro: traçado da prancha PISTA CENTAURO, faixa de 1,20 m com quatro raias */
 const pc=document.createElement('canvas');pc.width=64;pc.height=4;const pxc=pc.getContext('2d');
 pxc.fillStyle='#e8562a';pxc.fillRect(0,0,64,4);pxc.fillStyle='#fff4ec';[0,15,31,47,62].forEach(x=>pxc.fillRect(x,0,2,4));
@@ -376,8 +376,8 @@ box(gC,.1,.12,6,.05,3,0,iC,0,lon);
 [.85,2.35,3.85,5.35].forEach(x=>{box(gC,x-.025,.2,.05,.05,2.59,0,iC,0,ac);box(gC,x-.02,.2,.04,.85,.04,0,iC,2.55,ac);const d=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.03,20),ac);d.position.set(X(x),2.5,Z(1.02));gC.add(tag(d,iC));const w=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,2.3,16,1,true),ag);w.position.set(X(x),1.33,Z(1.02));w.userData.info=iC;gC.add(w);});}
 /* stands, bares e marca */
 const C=G.comercial;
-box(C,.08,13.8,2.2,5,.12,'#f6b800',{n:'Piso do back drop',d:'5 × 2,2 m, do lado de dentro',a:'Para antes da pista'});
-box(C,.08,13.8,.2,5,3,'#f6b800',{n:'Back drop',d:'5 m de largura × 3 m de altura, face dupla: uma para dentro e outra para fora',a:'Altura estimada'});
+box(C,.1,13.8,2.2,5,.12,'#f6b800',{n:'Piso do back drop',d:'5 × 2,2 m, do lado de dentro',a:'Para antes da pista'});
+box(C,-.1,13.8,.2,5,3,'#f6b800',{n:'Back drop',d:'5 m de largura × 3 m de altura, face dupla: uma para dentro e outra para fora. Fica na linha da cerca e fecha esse trecho',a:'Altura estimada'});
 const iPo={n:'Testeira da entrada, em aro',d:'Lona de 4 × 0,60 m, face dupla, em aro de metalon de 4 × 4,20 m',a:'Altura estimada'};
 [27.1,31].forEach(z=>box(C,-.7,z,.1,.1,4.2,'#30363c',iPo));box(C,-.7,27.1,.1,4,.1,'#30363c',iPo,4.1);
 box(C,-.75,27.1,.2,4,.6,'#ff4b1f',iPo,3.6);
