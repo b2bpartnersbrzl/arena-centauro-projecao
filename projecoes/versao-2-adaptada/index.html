@@ -377,10 +377,10 @@ box(gC,.1,.12,6,.05,3,0,iC,0,lon);
 /* stands, bares e marca */
 const C=G.comercial;
 box(C,.08,13.8,2.2,5,.12,'#f6b800',{n:'Piso do back drop',d:'5 × 2,2 m, do lado de dentro',a:'Para antes da pista'});
-box(C,.08,13.8,.2,5,3,'#f6b800',{n:'Back drop',d:'5 m de largura × 3 m de altura, virado para dentro',a:'Altura estimada'});
-const iPo={n:'Pórtico de entrada Centauro',d:'Vão livre de 3 m',a:'Altura de 4,2 m estimada'};
-[27.1,30.6].forEach(z=>box(C,-.9,z,.5,.5,4.2,'#ff4b1f',iPo));
-box(C,-.9,27.1,.5,4,.8,'#ff4b1f',iPo,3.6);
+box(C,.08,13.8,.2,5,3,'#f6b800',{n:'Back drop',d:'5 m de largura × 3 m de altura, face dupla: uma para dentro e outra para fora',a:'Altura estimada'});
+const iPo={n:'Testeira da entrada, em aro',d:'Lona de 4 × 0,60 m, face dupla, em aro de metalon de 4 × 4,20 m',a:'Altura estimada'};
+[27.1,31].forEach(z=>box(C,-.7,z,.1,.1,4.2,'#30363c',iPo));box(C,-.7,27.1,.1,4,.1,'#30363c',iPo,4.1);
+box(C,-.75,27.1,.2,4,.6,'#ff4b1f',iPo,3.6);
 
 /* serviços e apoio */
 const V2=G.servicos;
