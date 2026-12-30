@@ -61,6 +61,7 @@ body{display:block}
 .emb header,.emb .panel,.emb .info,.emb .hint{display:none!important}.emb,.emb body{height:100%}.emb body{display:block}.emb .main{position:absolute;inset:0}.emb .stage{position:absolute;inset:0;height:100%;min-height:0}.emb .lb:not(.z):not(.m){display:none}.emb .lb{font-size:12px}
 @media(max-width:500px){.emb .lb.z{display:none}}
 @media(max-width:760px){.lb{font-size:11px!important;padding:1px 5px}.lb:not(.z):not(.m):not(.cota){display:none}.nav3{margin:6px 0 0;width:100%}.nav3 a{flex:1;text-align:center;padding:12px 6px}}
+.nav-m{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.95);border-radius:12px;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.25);width:220px}.nav-m button{font:600 16px/1 Barlow,system-ui,sans-serif;border:1px solid #c9d3d8;border-radius:8px;min-height:44px;padding:10px 8px;text-align:center}.eixo{position:absolute;z-index:5;width:16px;height:16px;margin:-8px 0 0 -8px;border:3px solid #fff;border-radius:50%;background:#f28c28;box-shadow:0 1px 5px rgba(0,0,0,.5);pointer-events:none}.eixo[hidden]{display:none}.emb .nav-m{display:none}#c:active{cursor:grabbing}
 </style>
 <meta name="robots" content="noindex,nofollow">
 <script>if(/[?&]comparar/.test(location.search))document.documentElement.classList.add('emb')</script>
@@ -558,6 +559,36 @@ else if(innerWidth<=760){const pr=stage.clientWidth/stage.clientHeight,es=Math.m
 ctl.target.set(...V.aerea[1]);press('aerea');
 const v3=new THREE.Vector3();let first=true;
 S.updateMatrixWorld(true);S.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;const b=new THREE.Box3().setFromObject(o);if(b.max.y-b.min.y>.003||b.max.y>.2)return;o.material=o.material.clone();o.material.depthWrite=false;if(!o.material.transparent)o.material.depthTest=false;o.renderOrder=Math.round(b.max.y*10000)-5000;});
+{const nv=document.createElement('div');nv.className='nav-m';nv.setAttribute('role','group');nv.setAttribute('aria-label','O que o arrasto faz');nv.innerHTML='<button data-nv="mover">Mover</button><button data-nv="girar">Girar</button>';stage.appendChild(nv);
+const B=THREE.MOUSE,T=THREE.TOUCH;ctl.screenSpacePanning=false;ctl.panSpeed=1;ctl.dampingFactor=.16;
+const modo=m=>{const mv=m==='mover';ctl.mouseButtons={LEFT:mv?B.PAN:B.ROTATE,MIDDLE:B.DOLLY,RIGHT:mv?B.ROTATE:B.PAN};ctl.touches={ONE:mv?T.PAN:T.ROTATE,TWO:T.DOLLY_PAN};nv.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.nv===m)));const d=document.querySelector('.hint');if(d)d.textContent=mv?'Arraste para mover, botão direito para girar no ponto clicado, role para aproximar no cursor':'Arraste para girar no ponto clicado, botão direito para mover, role para aproximar no cursor';};
+nv.addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(b)modo(b.dataset.nv);});modo('mover');
+// aproxima em direção ao ponto do chão que está sob o cursor, sem mudar o ângulo de visão
+const rc=new THREE.Raycaster(),chao=new THREE.Plane(new THREE.Vector3(0,1,0),0),P=new THREE.Vector3(),N=new THREE.Vector2();
+cv.addEventListener('wheel',e=>{e.preventDefault();e.stopImmediatePropagation();tw=null;press('');const r=cv.getBoundingClientRect();N.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);cam.updateMatrixWorld();rc.setFromCamera(N,cam);const d=cam.position.distanceTo(ctl.target);
+if(!rc.ray.intersectPlane(chao,P)||P.distanceTo(cam.position)>d*3)rc.ray.at(d,P);
+const px=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);let s=Math.exp(Math.max(-240,Math.min(240,px))*.0011);s=Math.max(ctl.minDistance/d,Math.min(ctl.maxDistance/d,s));cam.position.sub(P).multiplyScalar(s).add(P);ctl.target.sub(P).multiplyScalar(s).add(P);if(cam.position.y<.35){ctl.target.y+=.35-cam.position.y;cam.position.y=.35;}},{capture:true,passive:false});
+// giro próprio (Edson, 29/12): o eixo é o ponto que a pessoa clica; ele fica parado na tela e a arena gira em volta dele
+ctl.enableRotate=false;let g=null,fa=0,fp=0,rodando=false;const dedos=new Set(),E=new THREE.Spherical(),O=new THREE.Vector3(),EIXO=new THREE.Vector3(),DIR=new THREE.Vector3(),CIMA=new THREE.Vector3(0,1,0),PV=new THREE.Vector3(),LAT=new THREE.Vector3();let L0=50;
+const marca=document.createElement('div');marca.className='eixo';marca.hidden=true;stage.appendChild(marca);
+const gira=(a,p)=>{O.copy(cam.position).sub(ctl.target);E.setFromVector3(O);p=Math.max(Math.max(.0001,ctl.minPolarAngle),Math.min(ctl.maxPolarAngle,E.phi+p))-E.phi;
+LAT.set(Math.cos(E.theta),0,-Math.sin(E.theta));EIXO.copy(cam.position).sub(PV).applyAxisAngle(LAT,p);if(EIXO.y+PV.y<.35){p=0;EIXO.copy(cam.position).sub(PV);}O.applyAxisAngle(LAT,p).applyAxisAngle(CIMA,a);cam.position.copy(EIXO.applyAxisAngle(CIMA,a)).add(PV);
+// o alvo da câmera anda só ao longo da linha de visão, para o zoom e o arrasto seguirem do lugar certo
+DIR.copy(O).normalize().negate();let L=L0;if(DIR.y<-.05){const h=-cam.position.y/DIR.y;if(h<L0*1.5)L=Math.max(ctl.minDistance+.01,L0*.3,h);}ctl.target.copy(cam.position).addScaledVector(DIR,L);};
+const passo=()=>{const a=fa*.4,p=fp*.4;fa-=a;fp-=p;gira(a,p);if(Math.abs(fa)+Math.abs(fp)>.0004)requestAnimationFrame(passo);else{fa=fp=0;rodando=false;}};
+const aparece=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true;};
+cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){dedos.add(e.pointerId);if(dedos.size>1){g=null;marca.hidden=true;return;}}
+const girar=nv.querySelector('[aria-pressed=true]').dataset.nv==='girar',tec=e.ctrlKey||e.metaKey||e.shiftKey;if(e.button===1||((e.button===2)!==girar)===tec)return;
+tw=null;press('');fa=fp=0;const r=cv.getBoundingClientRect();N.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);cam.updateMatrixWorld();rc.setFromCamera(N,cam);L0=cam.position.distanceTo(ctl.target);
+const b=rc.intersectObjects(S.children,true).find(h=>h.object.isMesh&&h.distance<L0*4&&aparece(h.object));if(b)PV.copy(b.point);else if(!rc.ray.intersectPlane(chao,PV)||PV.distanceTo(cam.position)>L0*4)rc.ray.at(L0,PV);
+marca.style.left=(e.clientX-r.left)+'px';marca.style.top=(e.clientY-r.top)+'px';g={id:e.pointerId,x:e.clientX,y:e.clientY};if(e.pointerType!=='touch')cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;marca.hidden=false;fa-=(e.clientX-g.x)/260;fp-=(e.clientY-g.y)/320;g.x=e.clientX;g.y=e.clientY;if(!rodando){rodando=true;requestAnimationFrame(passo);}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{dedos.delete(e.pointerId);if(g&&e.pointerId===g.id){g=null;marca.hidden=true;}});
+// desenha só quando algo muda (câmera, clique, tamanho da tela); com água por perto, cerca de 11 quadros por segundo e só com a janela em uso. A sombra só é refeita depois de um clique ou ajuste
+{const rr=R.render.bind(R),lp=new THREE.Vector3(1e9),lq=new THREE.Quaternion();let ate=performance.now()+6000,som=ate,ult=0;const acorda=()=>{ate=som=performance.now()+900;};for(const n of['click','input','change','keydown','resize','focus'])addEventListener(n,acorda,true);document.addEventListener('visibilitychange',acorda);
+R.render=(s,c)=>{const t=performance.now(),an=G.servicos&&G.servicos.userData.anima,mexeu=lp.distanceToSquared(c.position)>1e-9||Math.abs(lq.dot(c.quaternion))<1-1e-10;if(mexeu)ate=Math.max(ate,t+250);if(t>ate&&!(an&&document.hasFocus()&&t-ult>90&&an()))return;ult=t;R.shadowMap.autoUpdate=t<som;lp.copy(c.position);lq.copy(c.quaternion);rr(s,c);};}
+// o centro da vista não sai do entorno da arena, para ninguém se perder
+ctl.addEventListener('change',()=>{if(rodando)return;const t=ctl.target,x=Math.max(-110,Math.min(90,t.x)),z=Math.max(-90,Math.min(90,t.z));if(x!==t.x||z!==t.z){cam.position.x+=x-t.x;cam.position.z+=z-t.z;t.x=x;t.z=z;}});}
 function loop(now){requestAnimationFrame(loop);
 if(tw){const k=Math.min(1,(now-tw.s)/tw.d),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;cam.position.lerpVectors(tw.p0,tw.p1,e);ctl.target.lerpVectors(tw.t0,tw.t1,e);if(k>=1)tw=null;}
 ctl.update();{const cima=ctl.getPolarAngle()<.3;if(fab.transparent!==cima){fab.transparent=cima;fab.opacity=cima?.28:1;fab.depthWrite=!cima;fab.needsUpdate=true;}}R.render(S,cam);
